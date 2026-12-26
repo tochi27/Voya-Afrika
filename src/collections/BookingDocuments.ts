@@ -15,6 +15,8 @@ export const BookingDocuments: CollectionConfig = {
   slug: 'booking-documents',
   labels: { singular: 'Booking document', plural: 'Booking documents' },
   admin: {
+    description:
+      'Private files (tickets, vouchers, visas) customers can download from their account.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'kind', 'booking', 'customer', 'createdAt'],
     group: 'Customers',

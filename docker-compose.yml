@@ -1,5 +1,6 @@
 # Local development services.
-# Start with: docker compose up -d
+# Start with: docker compose up -d   (reads POSTGRES_PASSWORD from .env)
+# Ports are bound to 127.0.0.1 so they are only reachable from this computer.
 #   Postgres  -> localhost:5435
 #   Mailpit   -> SMTP localhost:1125, inbox http://localhost:8125 (catches all dev email)
 services:
@@ -9,10 +10,10 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: voya
-      POSTGRES_PASSWORD: voya_dev
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env (see .env.example)}
       POSTGRES_DB: voyaafrika
     ports:
-      - '5435:5432'
+      - '127.0.0.1:5435:5432'
     volumes:
       - voyaafrika-pgdata:/var/lib/postgresql/data
 
@@ -21,8 +22,8 @@ services:
     container_name: voyaafrika-mail
     restart: unless-stopped
     ports:
-      - '1125:1025'
-      - '8125:8025'
+      - '127.0.0.1:1125:1025'
+      - '127.0.0.1:8125:8025'
 
 volumes:
   voyaafrika-pgdata:

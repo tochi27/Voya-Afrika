@@ -72,6 +72,8 @@ export interface Config {
     tours: Tour;
     vacations: Vacation;
     posts: Post;
+    faqs: Faq;
+    'legal-pages': LegalPage;
     testimonials: Testimonial;
     media: Media;
     enquiries: Enquiry;
@@ -94,6 +96,8 @@ export interface Config {
     tours: ToursSelect<false> | ToursSelect<true>;
     vacations: VacationsSelect<false> | VacationsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
+    'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
     testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
@@ -111,9 +115,11 @@ export interface Config {
   };
   fallbackLocale: null;
   globals: {
+    'about-page': AboutPage;
     'site-settings': SiteSetting;
   };
   globalsSelect: {
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
   locale: null;
@@ -163,6 +169,8 @@ export interface UserAuthOperations {
   };
 }
 /**
+ * Places featured on the homepage and linked from tours and vacations.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "destinations".
  */
@@ -219,6 +227,8 @@ export interface Destination {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Photos and images. Add the photographer credit and licence for any image you did not take.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
@@ -274,6 +284,8 @@ export interface Media {
   };
 }
 /**
+ * Guided trips. Set "Booking mode" to take payment online or to collect enquiries.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tours".
  */
@@ -345,6 +357,8 @@ export interface Tour {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Holiday packages such as beach, honeymoon and city breaks.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "vacations".
  */
@@ -416,6 +430,8 @@ export interface Vacation {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * Articles for the Travel Blog. Save as draft until ready to publish.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -452,6 +468,8 @@ export interface Post {
   _status?: ('draft' | 'published') | null;
 }
 /**
+ * People who can sign in to this admin, and what they can do.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
@@ -483,6 +501,88 @@ export interface User {
   collection: 'users';
 }
 /**
+ * Questions shown on the FAQs page. Featured ones also appear on the Support page.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  question: string;
+  answer: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  category: 'booking' | 'tours' | 'flights-hotels' | 'visas' | 'transfers' | 'account';
+  /**
+   * Lower numbers appear first.
+   */
+  order?: number | null;
+  /**
+   * Also show this question on the Support page.
+   */
+  featured?: boolean | null;
+  /**
+   * Sample text written for the preview. Untick once the real content is in. The dashboard lists everything still ticked.
+   */
+  sample?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Policies linked in the footer and at checkout. Have them reviewed by a lawyer before launch.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages".
+ */
+export interface LegalPage {
+  id: number;
+  title: string;
+  /**
+   * Which policy page this is.
+   */
+  slug: 'privacy-policy' | 'terms-and-conditions' | 'refund-and-cancellation' | 'booking-conditions';
+  lastUpdated?: string | null;
+  /**
+   * Awaiting legal review. While ticked, the page shows a "draft" notice and is hidden from search engines.
+   */
+  sample?: boolean | null;
+  /**
+   * One or two sentences shown under the page title.
+   */
+  summary?: string | null;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Customer reviews. Only approved reviews with consent appear on the website.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "testimonials".
  */
@@ -510,6 +610,8 @@ export interface Testimonial {
   createdAt: string;
 }
 /**
+ * Messages from the website forms. Update the status as you work on each one.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "enquiries".
  */
@@ -549,6 +651,8 @@ export interface Enquiry {
   createdAt: string;
 }
 /**
+ * Website accounts. Customers manage their own details from their account page.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "customers".
  */
@@ -597,6 +701,8 @@ export interface Customer {
   collection: 'customers';
 }
 /**
+ * Online and staff-created bookings. Set status to Confirmed to email the customer.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "bookings".
  */
@@ -687,6 +793,8 @@ export interface Booking {
   createdAt: string;
 }
 /**
+ * Private files (tickets, vouchers, visas) customers can download from their account.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "booking-documents".
  */
@@ -753,6 +861,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'posts';
         value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
+      } | null)
+    | ({
+        relationTo: 'legal-pages';
+        value: number | LegalPage;
       } | null)
     | ({
         relationTo: 'testimonials';
@@ -983,6 +1099,34 @@ export interface PostsSelect<T extends boolean = true> {
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  question?: T;
+  answer?: T;
+  category?: T;
+  order?: T;
+  featured?: T;
+  sample?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "legal-pages_select".
+ */
+export interface LegalPagesSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  lastUpdated?: T;
+  sample?: T;
+  summary?: T;
+  body?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1251,17 +1395,104 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  /**
+   * Sample text written for the preview. Untick once the real content is in. The dashboard lists everything still ticked.
+   */
+  sample?: boolean | null;
+  /**
+   * Shown in the page header.
+   */
+  intro: string;
+  storyHeading?: string | null;
+  story?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  image?: (number | null) | Media;
+  mission?: string | null;
+  vision?: string | null;
+  /**
+   * Short facts shown in a band, e.g. "6" / "travel services".
+   */
+  stats?:
+    | {
+        value: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  values?:
+    | {
+        title: string;
+        icon?: ('compass' | 'shield' | 'heart' | 'globe' | 'sparkles' | 'users') | null;
+        description: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Leave empty to hide the team section.
+   */
+  team?:
+    | {
+        name: string;
+        role: string;
+        photo?: (number | null) | Media;
+        bio?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Licences and memberships (e.g. IATA, NANTA, CAC registration). Leave empty to hide.
+   */
+  accreditations?:
+    | {
+        name: string;
+        detail?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Contact details and links shown across the website, in the footer and on Contact and Support.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings".
  */
 export interface SiteSetting {
   id: number;
   contact?: {
+    /**
+     * Public enquiries address. Staff alerts also go here unless STAFF_NOTIFY_EMAIL is set.
+     */
     email?: string | null;
     phone?: string | null;
+    /**
+     * Include the country code.
+     */
     whatsapp?: string | null;
     address?: string | null;
     officeHours?: string | null;
   };
+  /**
+   * Full profile links. Empty ones are hidden on the website.
+   */
   social?: {
     instagram?: string | null;
     facebook?: string | null;
@@ -1277,6 +1508,53 @@ export interface SiteSetting {
   };
   updatedAt?: string | null;
   createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  sample?: T;
+  intro?: T;
+  storyHeading?: T;
+  story?: T;
+  image?: T;
+  mission?: T;
+  vision?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+        id?: T;
+      };
+  values?:
+    | T
+    | {
+        title?: T;
+        icon?: T;
+        description?: T;
+        id?: T;
+      };
+  team?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        photo?: T;
+        bio?: T;
+        id?: T;
+      };
+  accreditations?:
+    | T
+    | {
+        name?: T;
+        detail?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

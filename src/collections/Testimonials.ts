@@ -9,6 +9,8 @@ import { isContentEditor } from '@/access'
 export const Testimonials: CollectionConfig = {
   slug: 'testimonials',
   admin: {
+    description:
+      'Customer reviews. Only approved reviews with consent appear on the website.',
     useAsTitle: 'name',
     defaultColumns: ['name', 'trip', 'rating', 'source', 'approved'],
     group: 'Content',
@@ -52,13 +54,13 @@ export const Testimonials: CollectionConfig = {
       name: 'consent',
       label: 'Customer consented to publication',
       type: 'checkbox',
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', components: { Cell: '/components/admin/StatusCell#YesNoCell' } },
     },
     {
       name: 'approved',
       label: 'Show on website',
       type: 'checkbox',
-      admin: { position: 'sidebar' },
+      admin: { position: 'sidebar', components: { Cell: '/components/admin/StatusCell#YesNoCell' } },
       validate: (
         value: boolean | null | undefined,
         { siblingData }: { siblingData: { consent?: boolean } },

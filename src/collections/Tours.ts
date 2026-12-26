@@ -6,6 +6,8 @@ import { packageFields } from '@/fields/packageFields'
 export const Tours: CollectionConfig = {
   slug: 'tours',
   admin: {
+    description:
+      'Guided trips. Set "Booking mode" to take payment online or to collect enquiries.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'destination', 'durationDays', 'priceFrom', '_status'],
     group: 'Travel',

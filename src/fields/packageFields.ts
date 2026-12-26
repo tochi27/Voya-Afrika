@@ -17,7 +17,11 @@ export const currencyField: Field = {
 export const packageFields = (extra: Field[] = []): Field[] => [
   { name: 'title', type: 'text', required: true },
   slugField(),
-  { name: 'featured', type: 'checkbox', admin: { position: 'sidebar' } },
+  {
+    name: 'featured',
+    type: 'checkbox',
+    admin: { position: 'sidebar', components: { Cell: '/components/admin/StatusCell#YesNoCell' } },
+  },
   {
     type: 'tabs',
     tabs: [

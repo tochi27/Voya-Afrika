@@ -15,6 +15,8 @@ const selfOrStaff = ({ req: { user } }: { req: { user: unknown } }) => {
 export const Customers: CollectionConfig = {
   slug: 'customers',
   admin: {
+    description:
+      'Website accounts. Customers manage their own details from their account page.',
     useAsTitle: 'email',
     defaultColumns: ['firstName', 'lastName', 'email', 'phone', 'createdAt'],
     group: 'Customers',

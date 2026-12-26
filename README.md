@@ -16,12 +16,14 @@ Website and travel platform for VOYAAFRIKA TRAVEL SOLUTIONS.
 Requires Node 22.23+ / 24.22+, pnpm and Docker.
 
 ```bash
+cp .env.example .env                     # set PAYLOAD_SECRET and a database password (both DB lines)
 docker volume create voyaafrika-pgdata   # first time only
 docker compose up -d                     # Postgres on localhost:5435
-cp .env.example .env                     # then set PAYLOAD_SECRET
 pnpm install
 pnpm dev
 ```
+
+Never commit `.env`. The database password set there is applied when the database is first created; to change it later, run `ALTER USER voya WITH PASSWORD '...'` in the database and update both lines in `.env`.
 
 - Website: http://localhost:4280
 - Admin: http://localhost:4280/admin. The first account you create is made an **Admin**.

@@ -16,8 +16,10 @@ export const generateBookingReference = () =>
 export const Bookings: CollectionConfig = {
   slug: 'bookings',
   admin: {
+    description:
+      'Online and staff-created bookings. Set status to Confirmed to email the customer.',
     useAsTitle: 'reference',
-    defaultColumns: ['reference', 'customer', 'itemType', 'travelDate', 'status', 'paymentStatus'],
+    defaultColumns: ['reference', 'itemTitle', 'travelDate', 'status', 'paymentStatus', 'createdAt'],
     group: 'Customers',
   },
   hooks: {
@@ -86,6 +88,7 @@ export const Bookings: CollectionConfig = {
           name: 'status',
           type: 'select',
           required: true,
+          admin: { components: { Cell: '/components/admin/StatusCell#StatusCell' } },
           defaultValue: 'pending',
           options: [
             { label: 'Pending', value: 'pending' },
@@ -99,6 +102,7 @@ export const Bookings: CollectionConfig = {
           name: 'paymentStatus',
           type: 'select',
           required: true,
+          admin: { components: { Cell: '/components/admin/StatusCell#StatusCell' } },
           defaultValue: 'unpaid',
           options: [
             { label: 'Unpaid', value: 'unpaid' },
@@ -158,8 +162,8 @@ export const Bookings: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'travelDate', type: 'date' },
-        { name: 'returnDate', type: 'date' },
+        { name: 'travelDate', type: 'date', admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } } },
+        { name: 'returnDate', type: 'date', admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } } },
         { name: 'travellers', type: 'number', min: 1, defaultValue: 1 },
       ],
     },

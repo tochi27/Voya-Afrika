@@ -4,7 +4,11 @@ import { anyone, isContentEditor } from '@/access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  admin: { group: 'Content' },
+  admin: {
+    group: 'Content',
+    description:
+      'Photos and images. Add the photographer credit and licence for any image you did not take.',
+  },
   access: {
     read: anyone,
     create: isContentEditor,

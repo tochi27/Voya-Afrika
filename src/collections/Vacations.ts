@@ -7,6 +7,8 @@ export const Vacations: CollectionConfig = {
   slug: 'vacations',
   labels: { singular: 'Vacation package', plural: 'Vacation packages' },
   admin: {
+    description:
+      'Holiday packages such as beach, honeymoon and city breaks.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'packageTypes', 'durationDays', 'priceFrom', '_status'],
     group: 'Travel',

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
 
-import { PageStub } from '@/components/layout/PageStub'
+import { PageHero } from '@/components/layout/PageHero'
 import { Stagger, StaggerItem } from '@/components/motion'
 import { getCreditedMedia, mediaUrl } from '@/lib/payload'
 
@@ -13,7 +13,8 @@ export default async function PhotoCreditsPage() {
 
   return (
     <>
-      <PageStub
+      <PageHero
+        eyebrow="Thank you"
         title="Photo Credits"
         intro="We are grateful to the photographers whose work appears on this website."
       />

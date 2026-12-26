@@ -6,6 +6,8 @@ import { isAdmin, isStaff } from '@/access'
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
   admin: {
+    description:
+      'Messages from the website forms. Update the status as you work on each one.',
     useAsTitle: 'name',
     defaultColumns: ['name', 'type', 'status', 'assignedTo', 'createdAt'],
     group: 'Customers',
@@ -38,6 +40,7 @@ export const Enquiries: CollectionConfig = {
         {
           name: 'status',
           type: 'select',
+          admin: { components: { Cell: '/components/admin/StatusCell#StatusCell' } },
           defaultValue: 'new',
           required: true,
           access: { create: () => false },

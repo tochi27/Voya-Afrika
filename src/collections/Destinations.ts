@@ -6,6 +6,8 @@ import { slugField } from '@/fields/slug'
 export const Destinations: CollectionConfig = {
   slug: 'destinations',
   admin: {
+    description:
+      'Places featured on the homepage and linked from tours and vacations.',
     useAsTitle: 'name',
     defaultColumns: ['name', 'country', 'region', 'featured', '_status'],
     group: 'Travel',
@@ -20,7 +22,11 @@ export const Destinations: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     slugField('name'),
-    { name: 'featured', type: 'checkbox', admin: { position: 'sidebar' } },
+    {
+    name: 'featured',
+    type: 'checkbox',
+    admin: { position: 'sidebar', components: { Cell: '/components/admin/StatusCell#YesNoCell' } },
+  },
     {
       type: 'row',
       fields: [

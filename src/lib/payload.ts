@@ -4,7 +4,17 @@ import config from '@payload-config'
 import { getPayload } from 'payload'
 import { cache } from 'react'
 
-import type { Destination, Media, Post, Testimonial, Tour, Vacation } from '@/payload-types'
+import type { LegalSlug } from '@/collections/LegalPages'
+import type {
+  Destination,
+  Faq,
+  LegalPage,
+  Media,
+  Post,
+  Testimonial,
+  Tour,
+  Vacation,
+} from '@/payload-types'
 
 export const getPayloadClient = cache(async () => getPayload({ config }))
 
@@ -51,6 +61,53 @@ export const getLatestPosts = cache(async (limit = 3): Promise<Post[]> => {
   })
   return docs
 })
+
+export const getAboutPage = cache(async () => {
+  const payload = await getPayloadClient()
+  return payload.findGlobal({ slug: 'about-page', depth: 1 })
+})
+
+export const getFaqs = cache(async (featuredOnly = false): Promise<Faq[]> => {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'faqs',
+    where: featuredOnly ? { featured: { equals: true } } : undefined,
+    sort: 'order',
+    limit: 200,
+    depth: 0,
+  })
+  return docs
+})
+
+export const getLegalPage = cache(async (slug: LegalSlug): Promise<LegalPage | null> => {
+  const payload = await getPayloadClient()
+  const { docs } = await payload.find({
+    collection: 'legal-pages',
+    where: { slug: { equals: slug } },
+    limit: 1,
+    depth: 0,
+  })
+  return docs[0] ?? null
+})
+
+export const POSTS_PER_PAGE = 9
+
+export const getPosts = cache(
+  async (category: Post['category'] | undefined, page: number) => {
+    const payload = await getPayloadClient()
+    return payload.find({
+      collection: 'posts',
+      where: {
+        _status: { equals: 'published' },
+        ...(category ? { category: { equals: category } } : {}),
+      },
+      sort: '-publishedAt',
+      limit: POSTS_PER_PAGE,
+      page,
+      depth: 1,
+    })
+  },
+)
 
 export const getApprovedTestimonials = cache(async (): Promise<Testimonial[]> => {
   const payload = await getPayloadClient()

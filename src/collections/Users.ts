@@ -7,6 +7,8 @@ export const Users: CollectionConfig = {
   slug: 'users',
   labels: { singular: 'Team member', plural: 'Team members' },
   admin: {
+    description:
+      'People who can sign in to this admin, and what they can do.',
     useAsTitle: 'name',
     defaultColumns: ['name', 'email', 'role'],
     group: 'Admin',

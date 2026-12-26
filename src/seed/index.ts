@@ -15,56 +15,12 @@ import config from '@payload-config'
 
 import { slugify } from '@/fields/slug'
 
+import { seedSiteContent } from './content'
 import { placeholderImage } from './placeholder'
+import { richText } from './richtext'
 
 const PLACEHOLDER_CREDIT = 'VoyaAfrika placeholder — replace with licensed photography'
 const reset = process.env.SEED_RESET === '1' || process.argv.includes('--reset')
-
-/** Minimal Lexical rich-text document from paragraphs ("## " prefix = heading). */
-function richText(blocks: string[]) {
-  return {
-    root: {
-      type: 'root',
-      format: '' as const,
-      indent: 0,
-      version: 1,
-      direction: 'ltr' as const,
-      children: blocks.map((text) => {
-        const isHeading = text.startsWith('## ')
-        const content = [
-          {
-            type: 'text',
-            text: isHeading ? text.slice(3) : text,
-            format: 0,
-            style: '',
-            mode: 'normal',
-            detail: 0,
-            version: 1,
-          },
-        ]
-        return isHeading
-          ? {
-              type: 'heading',
-              tag: 'h2',
-              format: '',
-              indent: 0,
-              version: 1,
-              direction: 'ltr',
-              children: content,
-            }
-          : {
-              type: 'paragraph',
-              format: '',
-              indent: 0,
-              version: 1,
-              direction: 'ltr',
-              textFormat: 0,
-              children: content,
-            }
-      }),
-    },
-  }
-}
 
 let imageSeed = 0
 // Unique per run so cached optimised images are never reused after a re-seed.
@@ -512,6 +468,7 @@ async function seed() {
     })
   }
   payload.logger.info(`Created ${posts.length} blog posts`)
+  await seedSiteContent(payload, { reset })
   payload.logger.info(
     'Sample content seeded. Testimonials are intentionally left empty (genuine reviews only).',
   )

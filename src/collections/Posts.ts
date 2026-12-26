@@ -7,6 +7,8 @@ export const Posts: CollectionConfig = {
   slug: 'posts',
   labels: { singular: 'Blog post', plural: 'Blog posts' },
   admin: {
+    description:
+      'Articles for the Travel Blog. Save as draft until ready to publish.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishedAt', '_status'],
     group: 'Content',

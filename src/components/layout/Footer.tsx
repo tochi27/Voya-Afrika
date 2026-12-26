@@ -1,13 +1,51 @@
+import { Mail, MessageCircle, Phone } from 'lucide-react'
 import Link from 'next/link'
 
 import { Logo } from '@/components/brand/Logo'
+import {
+  FacebookIcon,
+  InstagramIcon,
+  LinkedInIcon,
+  TikTokIcon,
+  XIcon,
+  YouTubeIcon,
+} from '@/components/brand/SocialIcons'
 import { Stagger, StaggerItem } from '@/components/motion'
+import { getSiteSettings } from '@/lib/payload'
 import { companyNav, legalNav, mainNav, site } from '@/lib/site'
 
-export function Footer() {
+const socialIcons = {
+  instagram: { label: 'Instagram', Icon: InstagramIcon },
+  facebook: { label: 'Facebook', Icon: FacebookIcon },
+  x: { label: 'X', Icon: XIcon },
+  tiktok: { label: 'TikTok', Icon: TikTokIcon },
+  linkedin: { label: 'LinkedIn', Icon: LinkedInIcon },
+  youtube: { label: 'YouTube', Icon: YouTubeIcon },
+} as const
+
+export async function Footer() {
   const services = mainNav.filter(
     (i) => i.href !== '/' && i.href !== '/blog' && i.href !== '/support',
   )
+  const { contact, social } = await getSiteSettings()
+
+  const contacts = [
+    contact?.phone && {
+      Icon: Phone,
+      value: contact.phone,
+      href: `tel:${contact.phone.replace(/\s/g, '')}`,
+    },
+    contact?.whatsapp && {
+      Icon: MessageCircle,
+      value: `WhatsApp ${contact.whatsapp}`,
+      href: `https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`,
+    },
+    contact?.email && { Icon: Mail, value: contact.email, href: `mailto:${contact.email}` },
+  ].filter(Boolean) as { Icon: typeof Phone; value: string; href: string }[]
+
+  const socials = (Object.keys(socialIcons) as (keyof typeof socialIcons)[])
+    .map((key) => ({ key, url: social?.[key], ...socialIcons[key] }))
+    .filter((s): s is typeof s & { url: string } => Boolean(s.url && /^https?:\/\//.test(s.url)))
 
   return (
     <footer className="bg-green-900 text-white/80">
@@ -40,7 +78,35 @@ export function Footer() {
         <StaggerItem>
           <Logo tone="light" showTagline />
           <p className="mt-4 max-w-xs text-sm">{site.description}</p>
-          {/* TODO: contact details and social links from Site Settings global */}
+          {contacts.length > 0 && (
+            <ul className="mt-5 space-y-2 text-sm">
+              {contacts.map(({ Icon, value, href }) => (
+                <li key={href}>
+                  <a href={href} className="inline-flex items-center gap-2 hover:text-orange-400">
+                    <Icon className="size-4 text-orange-400" aria-hidden />
+                    {value}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {socials.length > 0 && (
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social media">
+              {socials.map(({ key, url, label, Icon }) => (
+                <li key={key}>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="grid size-9 place-items-center rounded-full bg-white/10 transition duration-200 hover:-translate-y-0.5 hover:bg-orange-500 hover:text-white"
+                  >
+                    <Icon />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </StaggerItem>
         <FooterColumn title="Services" items={services} />
         <FooterColumn title="Company" items={companyNav} />
