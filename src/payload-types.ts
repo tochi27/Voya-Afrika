@@ -63,40 +63,85 @@ export type SupportedTimezones =
 
 export interface Config {
   auth: {
+    customers: CustomerAuthOperations;
     users: UserAuthOperations;
   };
   blocks: {};
   collections: {
-    users: User;
+    destinations: Destination;
+    tours: Tour;
+    vacations: Vacation;
+    posts: Post;
+    testimonials: Testimonial;
     media: Media;
+    enquiries: Enquiry;
+    bookings: Booking;
+    'booking-documents': BookingDocument;
+    customers: Customer;
+    users: User;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    bookings: {
+      documents: 'booking-documents';
+    };
+  };
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>;
+    destinations: DestinationsSelect<false> | DestinationsSelect<true>;
+    tours: ToursSelect<false> | ToursSelect<true>;
+    vacations: VacationsSelect<false> | VacationsSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
+    bookings: BookingsSelect<false> | BookingsSelect<true>;
+    'booking-documents': BookingDocumentsSelect<false> | BookingDocumentsSelect<true>;
+    customers: CustomersSelect<false> | CustomersSelect<true>;
+    users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
   };
-  user: User;
+  user: Customer | User;
   jobs: {
     tasks: unknown;
     workflows: unknown;
+  };
+}
+export interface CustomerAuthOperations {
+  forgotPassword: {
+    email: string;
+    password: string;
+  };
+  login: {
+    email: string;
+    password: string;
+  };
+  registerFirstUser: {
+    email: string;
+    password: string;
+  };
+  unlock: {
+    email: string;
+    password: string;
   };
 }
 export interface UserAuthOperations {
@@ -119,10 +164,304 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "destinations".
+ */
+export interface Destination {
+  id: number;
+  name: string;
+  /**
+   * Leave blank to generate from the title.
+   */
+  slug?: string | null;
+  featured?: boolean | null;
+  country: string;
+  region:
+    | 'west-africa'
+    | 'east-africa'
+    | 'southern-africa'
+    | 'north-africa'
+    | 'central-africa'
+    | 'indian-ocean'
+    | 'international';
+  summary: string;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  heroImage: number | Media;
+  gallery?: (number | Media)[] | null;
+  travelInfo?: {
+    bestTimeToVisit?: string | null;
+    currency?: string | null;
+    languages?: string | null;
+    visaNotes?: string | null;
+  };
+  /**
+   * Coordinates for Google Maps.
+   */
+  location?: {
+    lat?: number | null;
+    lng?: number | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number;
+  /**
+   * Describe what is actually in the photo (for screen readers and SEO).
+   */
+  alt: string;
+  credit?: string | null;
+  /**
+   * e.g. "CC BY-SA 4.0"
+   */
+  license?: string | null;
+  sourceUrl?: string | null;
+  licenseUrl?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  sizes?: {
+    thumbnail?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    card?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+    hero?: {
+      url?: string | null;
+      width?: number | null;
+      height?: number | null;
+      mimeType?: string | null;
+      filesize?: number | null;
+      filename?: string | null;
+    };
+  };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tours".
+ */
+export interface Tour {
+  id: number;
+  title: string;
+  /**
+   * Leave blank to generate from the title.
+   */
+  slug?: string | null;
+  featured?: boolean | null;
+  categories: ('safari' | 'beach' | 'culture' | 'adventure' | 'city' | 'food')[];
+  destination?: (number | null) | Destination;
+  summary: string;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  heroImage: number | Media;
+  gallery?: (number | Media)[] | null;
+  durationDays: number;
+  itinerary?:
+    | {
+        day: number;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  inclusions?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  exclusions?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  priceFrom?: number | null;
+  currency: 'NGN' | 'USD';
+  bookingMode: 'direct' | 'enquiry' | 'partner';
+  partnerUrl?: string | null;
+  /**
+   * Fixed departure dates. Leave empty for on-request.
+   */
+  availability?:
+    | {
+        startDate: string;
+        seats?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacations".
+ */
+export interface Vacation {
+  id: number;
+  title: string;
+  /**
+   * Leave blank to generate from the title.
+   */
+  slug?: string | null;
+  featured?: boolean | null;
+  packageTypes: ('honeymoon' | 'family' | 'luxury' | 'beach' | 'adventure' | 'weekend' | 'international')[];
+  destination?: (number | null) | Destination;
+  summary: string;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  heroImage: number | Media;
+  gallery?: (number | Media)[] | null;
+  durationDays: number;
+  itinerary?:
+    | {
+        day: number;
+        title: string;
+        description?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  inclusions?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  exclusions?:
+    | {
+        item: string;
+        id?: string | null;
+      }[]
+    | null;
+  priceFrom?: number | null;
+  currency: 'NGN' | 'USD';
+  bookingMode: 'direct' | 'enquiry' | 'partner';
+  partnerUrl?: string | null;
+  /**
+   * Fixed departure dates. Leave empty for on-request.
+   */
+  availability?:
+    | {
+        startDate: string;
+        seats?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts".
+ */
+export interface Post {
+  id: number;
+  title: string;
+  /**
+   * Leave blank to generate from the title.
+   */
+  slug?: string | null;
+  category: 'guide' | 'tips' | 'stories' | 'news';
+  publishedAt?: string | null;
+  author?: (number | null) | User;
+  excerpt: string;
+  coverImage: number | Media;
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  relatedDestinations?: (number | Destination)[] | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
+  name: string;
+  /**
+   * The first account created is always an Admin.
+   */
+  role: 'admin' | 'editor' | 'agent';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -145,11 +484,224 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
+ * via the `definition` "testimonials".
  */
-export interface Media {
-  id: string;
-  alt: string;
+export interface Testimonial {
+  id: number;
+  /**
+   * e.g. "Amaka O."
+   */
+  name: string;
+  /**
+   * e.g. "Lagos, Nigeria"
+   */
+  location?: string | null;
+  quote: string;
+  rating?: number | null;
+  /**
+   * What they booked
+   */
+  trip?: string | null;
+  source: 'google' | 'email' | 'social' | 'survey';
+  photo?: (number | null) | Media;
+  consent?: boolean | null;
+  approved?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries".
+ */
+export interface Enquiry {
+  id: number;
+  type: 'tour' | 'vacation' | 'transfer' | 'visa' | 'visa-consultation' | 'support' | 'general';
+  status: 'new' | 'in-progress' | 'quoted' | 'converted' | 'closed';
+  name: string;
+  email: string;
+  phone?: string | null;
+  message?: string | null;
+  /**
+   * Form-specific data: dates, passengers, pickup location, visa destination, etc.
+   */
+  details?:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  relatedTour?:
+    | ({
+        relationTo: 'tours';
+        value: number | Tour;
+      } | null)
+    | ({
+        relationTo: 'vacations';
+        value: number | Vacation;
+      } | null);
+  customer?: (number | null) | Customer;
+  assignedTo?: (number | null) | User;
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers".
+ */
+export interface Customer {
+  id: number;
+  firstName: string;
+  lastName: string;
+  phone?: string | null;
+  country?: string | null;
+  wishlist?:
+    | (
+        | {
+            relationTo: 'destinations';
+            value: number | Destination;
+          }
+        | {
+            relationTo: 'tours';
+            value: number | Tour;
+          }
+        | {
+            relationTo: 'vacations';
+            value: number | Vacation;
+          }
+      )[]
+    | null;
+  marketingOptIn?: boolean | null;
+  notes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  resetPasswordRequestedAt?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
+  sessions?:
+    | {
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
+      }[]
+    | null;
+  password?: string | null;
+  collection: 'customers';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings".
+ */
+export interface Booking {
+  id: number;
+  reference?: string | null;
+  status: 'pending' | 'confirmed' | 'completed' | 'cancellation-requested' | 'cancelled';
+  paymentStatus: 'unpaid' | 'deposit' | 'paid' | 'failed' | 'refund-pending' | 'refunded';
+  /**
+   * Leave empty for guest bookings. Linking a customer shows the booking in their account.
+   */
+  customer?: (number | null) | Customer;
+  /**
+   * Lead traveller. Emails and the Trip Tracker use this address.
+   */
+  contact?: {
+    name?: string | null;
+    email?: string | null;
+    phone?: string | null;
+  };
+  itemType: 'tour' | 'vacation' | 'transfer' | 'visa' | 'flight' | 'hotel';
+  item?:
+    | ({
+        relationTo: 'tours';
+        value: number | Tour;
+      } | null)
+    | ({
+        relationTo: 'vacations';
+        value: number | Vacation;
+      } | null);
+  /**
+   * Snapshot of what was booked
+   */
+  itemTitle: string;
+  travelDate?: string | null;
+  returnDate?: string | null;
+  travellers?: number | null;
+  travellerDetails?:
+    | {
+        fullName: string;
+        dateOfBirth?: string | null;
+        passportNumber?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  amount: number;
+  currency: 'NGN' | 'USD';
+  /**
+   * Written by the customer at checkout.
+   */
+  customerNotes?: string | null;
+  /**
+   * Shown to the customer in their dashboard and Trip Tracker.
+   */
+  itinerary?:
+    | {
+        date?: string | null;
+        title: string;
+        details?: string | null;
+        flightNumber?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Vouchers, tickets and receipts the customer can download.
+   */
+  documents?: {
+    docs?: (number | BookingDocument)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  /**
+   * Filled in by the Flutterwave integration.
+   */
+  payment?: {
+    provider?: string | null;
+    txRef?: string | null;
+    transactionId?: string | null;
+    /**
+     * Earlier payment attempts for this booking.
+     */
+    previousTxRefs?: string | null;
+    amountPaid?: number | null;
+    paidAt?: string | null;
+  };
+  internalNotes?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "booking-documents".
+ */
+export interface BookingDocument {
+  id: number;
+  /**
+   * e.g. "Hotel voucher"
+   */
+  title: string;
+  kind: 'voucher' | 'ticket' | 'receipt' | 'itinerary' | 'visa' | 'other';
+  booking: number | Booking;
+  /**
+   * Set automatically from the booking.
+   */
+  customer?: (number | null) | Customer;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -167,7 +719,7 @@ export interface Media {
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,21 +736,62 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
-        relationTo: 'users';
-        value: string | User;
+        relationTo: 'destinations';
+        value: number | Destination;
+      } | null)
+    | ({
+        relationTo: 'tours';
+        value: number | Tour;
+      } | null)
+    | ({
+        relationTo: 'vacations';
+        value: number | Vacation;
+      } | null)
+    | ({
+        relationTo: 'posts';
+        value: number | Post;
+      } | null)
+    | ({
+        relationTo: 'testimonials';
+        value: number | Testimonial;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'enquiries';
+        value: number | Enquiry;
+      } | null)
+    | ({
+        relationTo: 'bookings';
+        value: number | Booking;
+      } | null)
+    | ({
+        relationTo: 'booking-documents';
+        value: number | BookingDocument;
+      } | null)
+    | ({
+        relationTo: 'customers';
+        value: number | Customer;
+      } | null)
+    | ({
+        relationTo: 'users';
+        value: number | User;
       } | null);
   globalSlug?: string | null;
-  user: {
-    relationTo: 'users';
-    value: string | User;
-  };
+  user:
+    | {
+        relationTo: 'customers';
+        value: number | Customer;
+      }
+    | {
+        relationTo: 'users';
+        value: number | User;
+      };
   updatedAt: string;
   createdAt: string;
 }
@@ -207,11 +800,16 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
-  user: {
-    relationTo: 'users';
-    value: string | User;
-  };
+  id: number;
+  user:
+    | {
+        relationTo: 'customers';
+        value: number | Customer;
+      }
+    | {
+        relationTo: 'users';
+        value: number | User;
+      };
   key?: string | null;
   value?:
     | {
@@ -230,7 +828,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -238,9 +836,336 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "users_select".
+ * via the `definition` "destinations_select".
  */
-export interface UsersSelect<T extends boolean = true> {
+export interface DestinationsSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  featured?: T;
+  country?: T;
+  region?: T;
+  summary?: T;
+  description?: T;
+  heroImage?: T;
+  gallery?: T;
+  travelInfo?:
+    | T
+    | {
+        bestTimeToVisit?: T;
+        currency?: T;
+        languages?: T;
+        visaNotes?: T;
+      };
+  location?:
+    | T
+    | {
+        lat?: T;
+        lng?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tours_select".
+ */
+export interface ToursSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  featured?: T;
+  categories?: T;
+  destination?: T;
+  summary?: T;
+  description?: T;
+  heroImage?: T;
+  gallery?: T;
+  durationDays?: T;
+  itinerary?:
+    | T
+    | {
+        day?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  inclusions?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  exclusions?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  priceFrom?: T;
+  currency?: T;
+  bookingMode?: T;
+  partnerUrl?: T;
+  availability?:
+    | T
+    | {
+        startDate?: T;
+        seats?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "vacations_select".
+ */
+export interface VacationsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  featured?: T;
+  packageTypes?: T;
+  destination?: T;
+  summary?: T;
+  description?: T;
+  heroImage?: T;
+  gallery?: T;
+  durationDays?: T;
+  itinerary?:
+    | T
+    | {
+        day?: T;
+        title?: T;
+        description?: T;
+        id?: T;
+      };
+  inclusions?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  exclusions?:
+    | T
+    | {
+        item?: T;
+        id?: T;
+      };
+  priceFrom?: T;
+  currency?: T;
+  bookingMode?: T;
+  partnerUrl?: T;
+  availability?:
+    | T
+    | {
+        startDate?: T;
+        seats?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "posts_select".
+ */
+export interface PostsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  category?: T;
+  publishedAt?: T;
+  author?: T;
+  excerpt?: T;
+  coverImage?: T;
+  content?: T;
+  relatedDestinations?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  name?: T;
+  location?: T;
+  quote?: T;
+  rating?: T;
+  trip?: T;
+  source?: T;
+  photo?: T;
+  consent?: T;
+  approved?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T;
+  credit?: T;
+  license?: T;
+  sourceUrl?: T;
+  licenseUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+  sizes?:
+    | T
+    | {
+        thumbnail?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        card?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+        hero?:
+          | T
+          | {
+              url?: T;
+              width?: T;
+              height?: T;
+              mimeType?: T;
+              filesize?: T;
+              filename?: T;
+            };
+      };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "enquiries_select".
+ */
+export interface EnquiriesSelect<T extends boolean = true> {
+  type?: T;
+  status?: T;
+  name?: T;
+  email?: T;
+  phone?: T;
+  message?: T;
+  details?: T;
+  relatedTour?: T;
+  customer?: T;
+  assignedTo?: T;
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "bookings_select".
+ */
+export interface BookingsSelect<T extends boolean = true> {
+  reference?: T;
+  status?: T;
+  paymentStatus?: T;
+  customer?: T;
+  contact?:
+    | T
+    | {
+        name?: T;
+        email?: T;
+        phone?: T;
+      };
+  itemType?: T;
+  item?: T;
+  itemTitle?: T;
+  travelDate?: T;
+  returnDate?: T;
+  travellers?: T;
+  travellerDetails?:
+    | T
+    | {
+        fullName?: T;
+        dateOfBirth?: T;
+        passportNumber?: T;
+        id?: T;
+      };
+  amount?: T;
+  currency?: T;
+  customerNotes?: T;
+  itinerary?:
+    | T
+    | {
+        date?: T;
+        title?: T;
+        details?: T;
+        flightNumber?: T;
+        id?: T;
+      };
+  documents?: T;
+  payment?:
+    | T
+    | {
+        provider?: T;
+        txRef?: T;
+        transactionId?: T;
+        previousTxRefs?: T;
+        amountPaid?: T;
+        paidAt?: T;
+      };
+  internalNotes?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "booking-documents_select".
+ */
+export interface BookingDocumentsSelect<T extends boolean = true> {
+  title?: T;
+  kind?: T;
+  booking?: T;
+  customer?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "customers_select".
+ */
+export interface CustomersSelect<T extends boolean = true> {
+  firstName?: T;
+  lastName?: T;
+  phone?: T;
+  country?: T;
+  wishlist?: T;
+  marketingOptIn?: T;
+  notes?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;
@@ -261,21 +1186,28 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
+ * via the `definition` "users_select".
  */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T;
+export interface UsersSelect<T extends boolean = true> {
+  name?: T;
+  role?: T;
   updatedAt?: T;
   createdAt?: T;
-  url?: T;
-  thumbnailURL?: T;
-  filename?: T;
-  mimeType?: T;
-  filesize?: T;
-  width?: T;
-  height?: T;
-  focalX?: T;
-  focalY?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  resetPasswordRequestedAt?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
+  sessions?:
+    | T
+    | {
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -316,6 +1248,70 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  contact?: {
+    email?: string | null;
+    phone?: string | null;
+    whatsapp?: string | null;
+    address?: string | null;
+    officeHours?: string | null;
+  };
+  social?: {
+    instagram?: string | null;
+    facebook?: string | null;
+    x?: string | null;
+    tiktok?: string | null;
+    linkedin?: string | null;
+    youtube?: string | null;
+  };
+  announcement?: {
+    enabled?: boolean | null;
+    text?: string | null;
+    link?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  contact?:
+    | T
+    | {
+        email?: T;
+        phone?: T;
+        whatsapp?: T;
+        address?: T;
+        officeHours?: T;
+      };
+  social?:
+    | T
+    | {
+        instagram?: T;
+        facebook?: T;
+        x?: T;
+        tiktok?: T;
+        linkedin?: T;
+        youtube?: T;
+      };
+  announcement?:
+    | T
+    | {
+        enabled?: T;
+        text?: T;
+        link?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

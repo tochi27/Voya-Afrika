@@ -26,6 +26,15 @@ pnpm dev
 - Website: http://localhost:4280
 - Admin: http://localhost:4280/admin. The first account you create is made an **Admin**.
 
+### Sample content
+
+```bash
+pnpm seed         # adds sample destinations, tours, vacations and blog posts (skips if content exists)
+pnpm seed:reset   # removes ONLY the sample items, then re-seeds
+```
+
+Seeded text and prices are placeholders. Where an accurate, freely licensed photo exists (Wikimedia Commons, bundled in `src/seed/images/` with `credits.json`), it is used with full attribution; everything else gets a branded gradient labelled "Placeholder image". Replace them in the admin with licensed photography. Testimonials are never seeded; they appear only once a staff member adds a genuine review, ticks **Customer consented to publication** and **Show on website**.
+
 In development, Payload syncs the database schema automatically. Before deploying, generate migrations with `pnpm payload migrate:create`.
 
 ## Project layout
@@ -53,12 +62,66 @@ src/
 | Tours | Activity-based tours: itinerary, inclusions/exclusions, pricing, booking mode |
 | Vacations | Packages (honeymoon, family, luxury, beach, adventure, weekend, international) |
 | Posts | Travel blog: guides, tips, stories |
+| Testimonials | Genuine reviews; published only with consent + approval |
 | Enquiries | Every website form (tour, transfer, visa, support, contact) |
 | Bookings | Auto reference (`VA-XXXXXX`), status, payment status, itinerary, documents |
+| Booking documents | Private uploads (vouchers, tickets, receipts) stored in `private/`, downloadable only by staff and the booking's customer |
 | Customers | Traveller accounts (separate from staff) |
 | Team members | Staff, with roles: **Admin**, **Editor** (content), **Agent** (enquiries and bookings) |
 
 Tours and vacations each have a **booking mode**: `direct` (Flutterwave checkout), `enquiry`, or `partner` (affiliate link).
+
+## Enquiries
+
+All website forms (tour/vacation pages, Contact, Airport Transfers, Visa Services) use one `EnquiryForm` component and the `submitEnquiry` server action. Submissions land in **Admin → Customers → Enquiries** with form-specific details and, for trips, a link to the tour or vacation.
+
+Spam protection: hidden honeypot field (silently ignored), minimum fill time (visible "please send again" message), and a 5-per-10-minutes limit on stored enquiries per IP (in-memory; move to Redis when running several instances). Email notifications are a TODO until Resend is configured.
+
+## Customer accounts
+
+Email and password sign-up at `/register` and `/login`. Guest enquiries and bookings still work without an account.
+
+- **Dashboard** (`/account`): upcoming trips, bookings with itinerary, travellers, payment status and document downloads, a wishlist, and profile/password settings.
+- **Wishlist:** one list covering destinations, tours and vacations, saved with the heart on cards and detail pages. Signed-out visitors are sent to sign in first.
+- **Trip Tracker** (`/trip-tracker`): guests look up a booking with its reference and email. It shows status, dates and itinerary only (no payment details, passports or documents). Failed lookups are rate-limited per IP.
+- **Security:** 5 wrong passwords lock the account for 10 minutes; password reset links expire after 1 hour; customers can only read their own bookings and documents (enforced by Payload access control); passport numbers and internal notes are staff-only.
+- **Linking bookings:** checkout links bookings to the signed-in customer. Guest bookings use the contact email for the Trip Tracker; staff can link them to an account later. This is deliberately not automatic, because email addresses aren't verified.
+- Header personalisation loads in the browser, so public pages stay cacheable.
+
+## Online booking and payments (Flutterwave)
+
+Tours and vacations with booking mode **Book & pay online** show a **Book now** button that leads to `/checkout/<tours|vacations>/<slug>`.
+
+1. The customer picks a fixed departure (seats are enforced) or, for on-request trips, a date at least 3 days ahead; adds travellers, contact details and special requests. Guests can check out; signed-in customers are prefilled and the booking appears in their account.
+2. The server recalculates the price from the CMS (price per person × travellers, in the package's currency), creates an unpaid booking and redirects to Flutterwave's hosted payment page (API v3, Standard checkout).
+3. Flutterwave redirects to `/booking/confirmation` and calls the webhook `/webhooks/flutterwave`. Both re-verify the transaction with Flutterwave and check amount and currency before marking the booking **paid**. This is idempotent (an atomic database update), so the receipt and staff emails go out exactly once.
+4. Staff confirm availability and set the booking to **Confirmed**; the customer is emailed automatically.
+
+Cancelled or failed payments can be retried from the confirmation page. A payment that cannot be matched to its booking, or whose amount doesn't match, is never marked paid; staff get an email instead.
+
+**Setup:** put the API keys in `.env` (`FLUTTERWAVE_PUBLIC_KEY`, `FLUTTERWAVE_SECRET_KEY`). In Flutterwave go to **Settings → Webhooks**, set the URL to `https://<domain>/webhooks/flutterwave` and the secret hash to the value of `FLUTTERWAVE_WEBHOOK_HASH`. Webhooks can't reach `localhost`; locally the redirect verification is enough, or use a tunnel such as cloudflared.
+
+**Testing:** with `FLWSECK_TEST-` keys, use Flutterwave's test cards (e.g. Mastercard 5531 8866 5214 2950, expiry 09/32, CVV 564, OTP 12345). Cards in another currency are converted by Flutterwave; the booking still records the package currency.
+
+## Email
+
+| Email | Sent to | When |
+|---|---|---|
+| Welcome | Customer | Account created |
+| Password reset | Customer | Forgot password |
+| Enquiry received / New enquiry | Visitor / staff | Any website form |
+| Payment receipt / Paid booking | Customer / staff | Payment verified |
+| Booking confirmed | Customer | Staff set status to Confirmed |
+| Payment needs checking | Staff | Amount mismatch or unmatched payment |
+
+Staff emails go to `STAFF_NOTIFY_EMAIL`, or else the contact email in **Site settings**.
+
+- **Development:** `docker compose up -d` starts **Mailpit**, which catches every email. Open the inbox at http://localhost:8125 (SMTP on port 1125).
+- **Production:** set `RESEND_API_KEY` (it takes priority over SMTP) and an `EMAIL_FROM` on a domain verified in Resend.
+
+## Photo credits
+
+Creative Commons photos need attribution. Fill in **Attribution** (photographer, licence, source and licence URLs) on the media item: the credit then shows on detail-page images and on `/photo-credits` (linked in the footer).
 
 ## Roadmap
 

@@ -1,0 +1,122 @@
+{
+  "victoria-falls": {
+    "file": "victoria-falls.jpg",
+    "alt": "Aerial view of Victoria Falls on the Zambezi River",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_04.jpg"
+  },
+  "cape-town-bo-kaap": {
+    "file": "cape-town-bo-kaap.jpg",
+    "alt": "Colourful houses on Wale Street in the Bo-Kaap, Cape Town",
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Wale_Street_--_2024_--_3544.jpg"
+  },
+  "cape-town-facade": {
+    "file": "cape-town-facade.jpg",
+    "alt": "Pink house front with aloe plants in the Bo-Kaap, Cape Town",
+    "author": "Dietmar Rabich",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cape_Town_(ZA),_Wale_Street_--_2024_--_3536.jpg"
+  },
+  "high-atlas": {
+    "file": "high-atlas.jpg",
+    "alt": "Snow-dusted peaks of Djebel Ayachi in the Eastern High Atlas, Morocco",
+    "author": "Mounir Neddi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Djebel_Ayachi,_Eastern_High_Atlas,_Morocco.jpg"
+  },
+  "dubai-madinat-jumeirah": {
+    "file": "dubai-madinat-jumeirah.jpg",
+    "alt": "Madinat Jumeirah waterways with the Burj Al Arab behind, Dubai",
+    "author": "Diego Delso",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Madinat_Jumeirah-Dubai3303.JPG"
+  },
+  "london-skyline": {
+    "file": "london-skyline.jpg",
+    "alt": "London skyline and the River Thames at dusk from Waterloo Bridge",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:London_Skyline_from_Waterloo_Bridge,_London,_UK_-_Diliff.jpg"
+  },
+  "serengeti-sunrise": {
+    "file": "serengeti-sunrise.jpg",
+    "alt": "Sunrise over the grassy plains of Serengeti National Park, Tanzania",
+    "author": "Giles Laurent",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:004_Sunrise_at_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg"
+  },
+  "sossusvlei": {
+    "file": "sossusvlei.jpg",
+    "alt": "Dead camelthorn tree in front of red dunes at Sossusvlei, Namibia",
+    "author": "Luca Galuzzi (Lucag)",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Thorn_Tree_Sossusvlei_Namib_Desert_Namibia_Luca_Galuzzi_2004.JPG"
+  },
+  "zanzibar-beach": {
+    "file": "zanzibar-beach.jpg",
+    "alt": "Thatched beach hut on a coral outcrop above a white-sand beach, Zanzibar",
+    "author": "Rod Waddington",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Beach,_Zanzibar_(17196898138).jpg"
+  },
+  "zanzibar-nungwi": {
+    "file": "zanzibar-nungwi.jpg",
+    "alt": "Turquoise water and a white-sand beach with a dhow offshore at Nungwi, Zanzibar",
+    "author": "Nina R",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nungwi,_Zanzibar_(51553981452).jpg"
+  },
+  "stone-town-seafront": {
+    "file": "stone-town-seafront.jpg",
+    "alt": "Stone Town seafront with the House of Wonders and boats in the harbour, Zanzibar",
+    "author": "Erasmus Kamugisha",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Stone_town_,Zanzibar.jpg"
+  },
+  "maasai-mara-giraffes": {
+    "file": "maasai-mara-giraffes.jpg",
+    "alt": "Three giraffes in golden grass beside an acacia tree, Maasai Mara, Kenya",
+    "author": "Byrdyak",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Three_giraffes_01.jpg"
+  },
+  "maasai-mara-elephant": {
+    "file": "maasai-mara-elephant.jpg",
+    "alt": "Elephant grazing on the green plains of the Maasai Mara, Kenya",
+    "author": "Daniel Case",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Elephant_in_Maasai_Mara_landscape,_Kenya.jpg"
+  },
+  "marrakech-koutoubia": {
+    "file": "marrakech-koutoubia.jpg",
+    "alt": "Koutoubia Mosque minaret at sunset in the Marrakech medina, Morocco",
+    "author": "Misa.stefanovic.07",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:A01_-_Marrakech,_Koutoubia.jpg"
+  },
+  "accra-independence-square": {
+    "file": "accra-independence-square.jpg",
+    "alt": "Independence Square (Black Star Square) by the sea in Accra, Ghana",
+    "author": "Sir Amugi",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ghana%27s_Independence_Square_02.jpg"
+  }
+}

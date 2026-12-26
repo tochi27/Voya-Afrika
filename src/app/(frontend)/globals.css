@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+
+/*
+ * VoyaAfrika design tokens.
+ * Colours are approximations sampled from the placeholder logo.
+ * Replace with official hex values once the brand guide is supplied.
+ */
+@theme {
+  /* Deep green — primary */
+  --color-green-50: #ecf7f1;
+  --color-green-100: #d1ecdd;
+  --color-green-500: #1a8c5c;
+  --color-green-600: #11744b; /* logo green */
+  --color-green-700: #0e5e3d;
+  --color-green-800: #0e5236; /* logo green shadow */
+  --color-green-900: #0a3a27;
+
+  /* Warm orange — accent / primary CTA */
+  --color-orange-50: #fef4e8;
+  --color-orange-100: #fde3c4;
+  --color-orange-400: #f5b05c;
+  --color-orange-500: #f29c33; /* logo orange */
+  --color-orange-600: #d47a26; /* logo orange shadow */
+  --color-orange-700: #a95e1c;
+
+  /* Sky blue — secondary */
+  --color-sky-50: #eef7fc;
+  --color-sky-100: #d6ebf6;
+  --color-sky-400: #6bb3d9; /* logo blue */
+  --color-sky-600: #4a8bab; /* logo blue shadow */
+  --color-sky-700: #386d87;
+
+  /* Soft gold — premium touches */
+  --color-gold-100: #f6eedc;
+  --color-gold-400: #c9a45c;
+  --color-gold-600: #a07f3c;
+
+  /* Neutrals */
+  --color-charcoal: #3a3f44;
+  --color-charcoal-soft: #5b6167;
+  --color-sand: #f7f8f6;
+  --color-line: #e4e7e3;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-card: 1rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-charcoal antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold tracking-tight text-charcoal;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-sky-400;
+  }
+}
+
+@utility container-site {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg active:translate-y-0 active:scale-[0.97] motion-reduce:transform-none;
+}
+
+@utility btn-primary {
+  @apply btn bg-orange-500 text-white hover:bg-orange-600;
+}
+
+@utility btn-secondary {
+  @apply btn bg-green-600 text-white hover:bg-green-700;
+}
+
+@utility btn-ghost-light {
+  @apply btn border border-white/60 text-white hover:bg-white/10;
+}
+
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.2em] text-orange-600 uppercase;
+}
+
+/* Rich text from the CMS */
+@utility prose-voya {
+  @apply text-[1.05rem] leading-relaxed text-charcoal;
+
+  & p {
+    @apply mt-5 first:mt-0;
+  }
+  & h2 {
+    @apply mt-10 text-2xl;
+  }
+  & h3 {
+    @apply mt-8 text-xl;
+  }
+  & ul {
+    @apply mt-5 list-disc space-y-2 pl-6 marker:text-green-600;
+  }
+  & ol {
+    @apply mt-5 list-decimal space-y-2 pl-6 marker:text-green-600;
+  }
+  & a {
+    @apply font-medium text-green-600 underline underline-offset-2 hover:text-green-700;
+  }
+  & blockquote {
+    @apply mt-6 border-l-4 border-orange-500 pl-5 text-charcoal-soft italic;
+  }
+}
+
+/* ---------- Ambient animations ---------- */
+
+@keyframes blob-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(4%, -6%, 0) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-5%, 4%, 0) scale(0.95);
+  }
+}
+
+.hero-blob {
+  animation: blob-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-blob-delay {
+  animation-delay: -9s;
+  animation-duration: 22s;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob,
+  .spin-slow {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

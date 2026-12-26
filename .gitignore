@@ -41,6 +41,8 @@ next-env.d.ts
 .env
 
 /media
+# Private customer files (booking documents)
+/private
 
 # Playwright
 node_modules/

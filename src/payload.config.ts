@@ -5,22 +5,65 @@ import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
 
-import { Users } from './collections/Users'
+import { BookingDocuments } from './collections/BookingDocuments'
+import { Bookings } from './collections/Bookings'
+import { Customers } from './collections/Customers'
+import { Destinations } from './collections/Destinations'
+import { Enquiries } from './collections/Enquiries'
 import { Media } from './collections/Media'
+import { Posts } from './collections/Posts'
+import { Testimonials } from './collections/Testimonials'
+import { Tours } from './collections/Tours'
+import { Users } from './collections/Users'
+import { Vacations } from './collections/Vacations'
+import { SiteSettings } from './globals/SiteSettings'
+import { emailAdapter } from './lib/email/adapter'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
+if (!process.env.PAYLOAD_SECRET) {
+  throw new Error('PAYLOAD_SECRET is not set. Copy .env.example to .env and fill it in.')
+}
+
 export default buildConfig({
+  serverURL: process.env.NEXT_PUBLIC_SERVER_URL,
+  email: emailAdapter(),
   admin: {
     user: Users.slug,
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    meta: {
+      titleSuffix: ' | VoyaAfrika Admin',
+    },
+    components: {
+      graphics: {
+        Logo: '/components/admin/AdminBrand#AdminLogo',
+        Icon: '/components/admin/AdminBrand#AdminIcon',
+      },
+    },
   },
-  collections: [Users, Media],
+  collections: [
+    // Travel
+    Destinations,
+    Tours,
+    Vacations,
+    // Content
+    Posts,
+    Testimonials,
+    Media,
+    // Customers
+    Enquiries,
+    Bookings,
+    BookingDocuments,
+    Customers,
+    // Admin
+    Users,
+  ],
+  globals: [SiteSettings],
   editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  secret: process.env.PAYLOAD_SECRET,
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
