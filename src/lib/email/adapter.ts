@@ -9,7 +9,7 @@ import type { EmailAdapter } from 'payload'
  * - neither             -> Payload prints emails to the server console
  */
 export function emailAdapter(): EmailAdapter | Promise<EmailAdapter> | undefined {
-  const defaultFromAddress = process.env.EMAIL_FROM || 'hello@voyaafrika.local'
+  const defaultFromAddress = process.env.EMAIL_FROM || 'bookings@voyaafrikatravels.com'
   const defaultFromName = process.env.EMAIL_FROM_NAME || 'VoyaAfrika'
 
   if (process.env.RESEND_API_KEY) {

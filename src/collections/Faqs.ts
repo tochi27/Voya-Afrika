@@ -7,7 +7,7 @@ export const faqCategories = [
   { label: 'Booking & payments', value: 'booking' },
   { label: 'Tours & vacations', value: 'tours' },
   { label: 'Flights & hotels', value: 'flights-hotels' },
-  { label: 'Visas & documents', value: 'visas' },
+  { label: 'Planned services', value: 'visas' },
   { label: 'Airport transfers', value: 'transfers' },
   { label: 'Account & Trip Tracker', value: 'account' },
 ] as const

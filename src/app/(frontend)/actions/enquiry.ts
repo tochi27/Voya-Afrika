@@ -15,6 +15,8 @@ import { enquiryReceivedEmail, enquiryStaffEmail } from '@/lib/email/templates'
 import { getPayloadClient } from '@/lib/payload'
 
 const TOPIC_LABEL: Record<(typeof ENQUIRY_TYPES)[number], string> = {
+  flight: 'Flight request',
+  hotel: 'Hotel request',
   tour: 'Tour',
   vacation: 'Vacation package',
   transfer: 'Airport transfer',

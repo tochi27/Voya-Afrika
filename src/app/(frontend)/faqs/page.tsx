@@ -10,7 +10,8 @@ import { getFaqs } from '@/lib/payload'
 
 export const metadata: Metadata = {
   title: 'FAQs',
-  description: 'Answers to common questions about booking, payments, visas and travelling with VoyaAfrika.',
+  description:
+    'Answers to common questions about booking, partner bookings, payments and travelling with VoyaAfrika.',
 }
 export const revalidate = 300
 
@@ -25,7 +26,7 @@ export default async function FaqsPage() {
       <PageHero
         eyebrow="Help centre"
         title="Frequently asked questions"
-        intro="Quick answers about booking, payments, visas and travelling with VoyaAfrika."
+        intro="Quick answers about booking, partner bookings, payments and travelling with VoyaAfrika."
       />
 
       <section className="container-site grid gap-12 py-16 lg:grid-cols-[15rem_1fr]">

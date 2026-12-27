@@ -63,14 +63,14 @@ export function AboutSection({ images }: { images: Img[] }) {
           African roots. A world of possibilities.
         </Reveal>
         <Reveal as="p" delay={0.1} className="mt-5 leading-relaxed text-charcoal-soft">
-          VoyaAfrika Travel Solutions is building a modern travel platform that brings flights,
-          hotels, tours, vacations, airport transfers and visa services together in one convenient
-          place.
+          With Africa at the heart of our identity and the world as our destination, VoyaAfrika is
+          building a technology-driven travel platform designed to simplify the entire travel
+          experience.
         </Reveal>
         <Reveal as="p" delay={0.15} className="mt-4 leading-relaxed text-charcoal-soft">
-          Whether you are discovering the beaches of Zanzibar, the wildlife of the Maasai Mara or a
-          city break on another continent, we help you discover, compare and plan journeys with
-          confidence.
+          We are particularly passionate about making international travel easier for Africans,
+          while helping international travellers discover the richness, diversity and opportunities
+          Africa has to offer.
         </Reveal>
         <Reveal delay={0.2} className="mt-8">
           <Link href="/about" className="btn-secondary group">

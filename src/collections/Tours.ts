@@ -1,13 +1,13 @@
 import type { CollectionConfig } from 'payload'
 
-import { isContentEditor, publishedOrStaff } from '@/access'
+import { canEditOfferings, publishedOrStaff } from '@/access'
 import { packageFields } from '@/fields/packageFields'
 
 export const Tours: CollectionConfig = {
   slug: 'tours',
   admin: {
     description:
-      'Guided trips. Set "Booking mode" to take payment online or to collect enquiries.',
+      'Guided trips from partner operators. Add only partner-approved details; "Booking mode" sets enquiry, partner referral or online payment.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'destination', 'durationDays', 'priceFrom', '_status'],
     group: 'Travel',
@@ -15,9 +15,9 @@ export const Tours: CollectionConfig = {
   versions: { drafts: true },
   access: {
     read: publishedOrStaff,
-    create: isContentEditor,
-    update: isContentEditor,
-    delete: isContentEditor,
+    create: canEditOfferings,
+    update: canEditOfferings,
+    delete: canEditOfferings,
   },
   fields: packageFields([
     {

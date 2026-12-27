@@ -1,19 +1,16 @@
 import type { Metadata } from 'next'
 
-import { PageStub } from '@/components/layout/PageStub'
+import { ServicePage } from '@/components/travel/ServicePage'
 
-export const metadata: Metadata = { title: 'Flights' }
+export const metadata: Metadata = {
+  title: 'Flights',
+  description:
+    'Flights through approved booking partners, or send a request to the VoyaAfrika team.',
+}
+
+// Picks up a newly activated partner within a minute.
+export const revalidate = 60
 
 export default function Page() {
-  return (
-    <PageStub
-      title="Flights"
-      intro="Search and compare flights across Africa and around the world."
-      planned={[
-        'One-way, return and multi-city search',
-        'Results with airline, price and filters',
-        'Partner referral now, direct booking later',
-      ]}
-    />
-  )
+  return <ServicePage service="flights" />
 }

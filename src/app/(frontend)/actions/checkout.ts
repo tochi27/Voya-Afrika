@@ -146,6 +146,9 @@ export async function startCheckout(_prev: CheckoutState, fd: FormData): Promise
     data: {
       status: 'pending',
       paymentStatus: 'unpaid',
+      pathway: 'direct',
+      supplier: typeof pkg.partner === 'object' && pkg.partner ? pkg.partner.id : undefined,
+      supplierStatus: 'not-sent',
       customer: customer?.id,
       contact: { name, email, phone },
       itemType: kind === 'tours' ? 'tour' : 'vacation',

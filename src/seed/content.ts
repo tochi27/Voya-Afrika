@@ -17,102 +17,93 @@ type Faq = {
   featured?: boolean
 }
 
+/**
+ * FAQs drawn from the launch scope and workflows in the developer brief (§3, §7, §11):
+ * flights and hotels through partners, tours and holidays by enquiry, online payment only for
+ * offerings VoyaAfrika sells directly, visa assistance and transfers not yet offered.
+ * Still flagged as sample until VoyaAfrika confirms the wording.
+ */
 const faqs: Faq[] = [
   {
     category: 'booking',
-    question: 'How do I book a tour or vacation?',
+    question: 'How do bookings work on VoyaAfrika?',
     featured: true,
     answer: [
-      'Open the tour or vacation you like. If it shows "Book now", choose your date and number of travellers, enter the lead traveller details and pay securely online.',
-      'If it shows "Enquire", send us your plans and our team will reply with availability and a quote.',
+      'There are three ways, and each page tells you which one applies:',
+      '- Partner booking: you search or choose a trip here, then book and pay on our partner’s website. We always show you who the partner is before you leave VoyaAfrika.',
+      '- Book with VoyaAfrika: for selected trips marked "Book now", you pay us securely online and our team arranges the booking.',
+      '- Enquiry: you send us your plans and our team replies to help you plan.',
     ],
   },
   {
     category: 'booking',
-    question: 'Which payment methods do you accept?',
+    question: 'Who do I pay?',
     featured: true,
     answer: [
-      'Online payments are processed securely by Flutterwave. You can pay by card and with the other methods Flutterwave offers at checkout. We never see or store your card details.',
+      'For partner bookings, you pay the partner on their website. VoyaAfrika does not take payment for those bookings.',
+      'For trips marked "Book now", you pay VoyaAfrika online through Flutterwave, our payment provider. Your card details are entered on Flutterwave’s secure page and are never seen or stored by us.',
     ],
   },
   {
     category: 'booking',
-    question: 'When is my booking confirmed?',
+    question: 'Which currencies are prices shown in?',
+    answer: [
+      'Prices are shown in Nigerian naira (NGN) or US dollars (USD), as marked on each item. Prices come from our partners. A price in a reply to an enquiry is an estimate until the supplier confirms it.',
+    ],
+  },
+  {
+    category: 'booking',
+    question: 'When is a booking with VoyaAfrika confirmed?',
+    answer: [
+      'You receive a payment receipt by email when your payment goes through. Your booking is confirmed when our team has checked it with the partner who runs the trip, and we email you to confirm.',
+    ],
+  },
+  {
+    category: 'booking',
+    question: 'Can I change or cancel a booking?',
     featured: true,
     answer: [
-      'You receive a payment receipt by email as soon as your payment goes through. Our team then checks availability with our partners and confirms your booking by email, usually within one working day.',
-    ],
-  },
-  {
-    category: 'booking',
-    question: 'Can I change or cancel my booking?',
-    answer: [
-      'Contact us as soon as possible with your booking reference. Whether a change or refund is possible, and any charges, depends on the trip and how close it is to departure. See our Refund and Cancellation Policy for details.',
-    ],
-  },
-  {
-    category: 'booking',
-    question: 'Do I need an account to book?',
-    answer: [
-      'No. You can check out as a guest. Creating an account lets you see all your bookings in one place, save trips to your wishlist and check out faster next time.',
-    ],
-  },
-  {
-    category: 'tours',
-    question: 'What is included in the tour price?',
-    answer: [
-      'Each tour page lists what is included and what is not, such as accommodation, meals, transport, park fees and guides. Prices are per person unless stated otherwise.',
-    ],
-  },
-  {
-    category: 'tours',
-    question: 'Can you create a custom or private trip?',
-    answer: [
-      'Yes. Tell us where you would like to go, your dates, budget and interests using the enquiry form, and our travel specialists will put together a plan for you.',
-    ],
-  },
-  {
-    category: 'tours',
-    question: 'Do you offer group or family discounts?',
-    answer: [
-      'For larger groups and families, send us an enquiry with the number of travellers. We will let you know about any group rates available for your dates.',
+      'For a partner booking, contact the partner you booked with: changes, cancellations and refunds follow their terms.',
+      'For a booking made with VoyaAfrika, contact us with your booking reference. What is possible depends on the partner’s terms shown on the trip page and on our Refund and Cancellation Policy.',
     ],
   },
   {
     category: 'flights-hotels',
-    question: 'Can I book flights and hotels with VoyaAfrika?',
-    answer: [
-      'Flight and hotel search is coming soon. In the meantime, our team can help with flights and accommodation as part of a tour, vacation or custom trip. Just send us an enquiry.',
-    ],
-  },
-  {
-    category: 'visas',
-    question: 'Can you help me get a visa?',
+    question: 'Can I book flights and hotels?',
     featured: true,
     answer: [
-      'Yes. Our visa services team can advise on requirements, help prepare your documents and guide you through the application. Start with the Visa Services page.',
-      'Please note that the final decision on any visa is made by the embassy or immigration authority, so we cannot guarantee approval.',
+      'Flights and hotels are booked through approved booking partners. When partner search is available, you search on our Flights or Hotels page and complete your booking on the partner’s website.',
+      'Until then, you can send a request from the Flights or Hotels page and our team will get back to you. Sending a request does not book or charge anything.',
+    ],
+  },
+  {
+    category: 'tours',
+    question: 'Do you offer tours and holiday packages?',
+    answer: [
+      'Tours and holiday packages come from partner operators. We only list a trip once the partner has approved its itinerary, price, availability and terms.',
+      'If you have a trip in mind now, send us an enquiry and our team will help you plan it.',
+    ],
+  },
+  {
+    category: 'tours',
+    question: 'Where can I see a trip’s deposit and cancellation terms?',
+    answer: [
+      'Each listed trip names the partner that runs it and shows that partner’s deposit, payment and cancellation terms on the trip page.',
     ],
   },
   {
     category: 'visas',
-    question: 'How early should I apply for my visa?',
+    question: 'Do you offer visa assistance or airport transfers?',
     answer: [
-      'Processing times vary by country and season. As a rule, start at least six to eight weeks before you travel, and earlier for busy periods. Check that your passport is valid for at least six months beyond your return date.',
+      'Not yet. Both are planned services. You can register your interest, and we will contact you if we can help with your trip.',
+      'VoyaAfrika does not issue visas and cannot guarantee that a visa will be granted. Visa decisions are made only by the relevant embassy, consulate or immigration authority.',
     ],
   },
   {
-    category: 'transfers',
-    question: 'How do I book an airport transfer?',
+    category: 'account',
+    question: 'Do I need an account?',
     answer: [
-      'Fill in the form on the Airport Transfers page with your flight details, pickup and drop-off points and number of passengers. We will confirm your driver and price.',
-    ],
-  },
-  {
-    category: 'transfers',
-    question: 'What happens if my flight is delayed?',
-    answer: [
-      'Include your flight number when you book so we can follow your arrival. If your plans change, contact us as soon as you can.',
+      'No. You can send enquiries and book with VoyaAfrika as a guest. An account shows your VoyaAfrika bookings in one place and lets you save destinations and trips to a wishlist. Bookings made on a partner’s website are managed with that partner.',
     ],
   },
   {
@@ -120,7 +111,7 @@ const faqs: Faq[] = [
     question: 'How do I track my trip?',
     featured: true,
     answer: [
-      'Use the Trip Tracker with your booking reference and the email address used for the booking. You can see your booking status, travel dates and itinerary without signing in.',
+      'Use the Trip Tracker with your booking reference and the email address used for the booking. It shows bookings made with VoyaAfrika, with their status, dates and itinerary.',
     ],
   },
   {
@@ -128,6 +119,13 @@ const faqs: Faq[] = [
     question: 'I forgot my password. What should I do?',
     answer: [
       'Use "Forgot password" on the sign-in page. We will email you a link to choose a new password. The link expires after one hour.',
+    ],
+  },
+  {
+    category: 'account',
+    question: 'How do I contact VoyaAfrika?',
+    answer: [
+      'Send us a message from the Contact page, or use the phone, WhatsApp and email details shown there and in the footer. When you send an enquiry, we email you a reference number to quote.',
     ],
   },
 ]
@@ -230,6 +228,66 @@ const legal: Record<LegalSlug, { title: string; summary: string; body: string[] 
   },
 }
 
+/**
+ * About page from the owner's developer brief (section 3). The story is the owner's text.
+ * Mission, vision and values are drawn from that story's wording and still need the owner's
+ * review, so the page stays flagged as sample until they sign it off.
+ * No key facts: none are confirmed for launch, and the band hides when empty.
+ */
+export function aboutFromBrief() {
+  return {
+    sample: true,
+    intro:
+      'VoyaAfrika was born from a vision to make travel more accessible, connected, and meaningful for everyone.',
+    storyHeading: 'Our story',
+    story: richText([
+      'We believe that travel is more than moving from one destination to another. It is about discovering new cultures, creating lasting memories, building connections, and experiencing the world without unnecessary barriers.',
+      'With Africa at the heart of our identity and the world as our destination, VoyaAfrika is building a technology-driven travel platform designed to simplify the entire travel experience.',
+      'From flight bookings and hotel reservations to visa assistance, airport transfers, curated experiences, and intelligent trip tracking, we bring essential travel services together in one connected ecosystem.',
+      'We are particularly passionate about making international travel easier for Africans while helping international travellers discover the richness, diversity, and opportunities Africa has to offer.',
+      'We are not simply building another travel booking website. We are building a platform that supports travellers before, during, and after their journeys.',
+      'VoyaAfrika — connecting destinations, cultures, and people through travel and technology.',
+    ]),
+    mission:
+      'To simplify the entire travel experience, supporting travellers before, during and after their journeys.',
+    vision: 'To make travel more accessible, connected, and meaningful for everyone.',
+    stats: [],
+    values: [
+      {
+        title: 'Rooted in Africa',
+        icon: 'globe' as const,
+        description: 'Africa at the heart of our identity, and the world as our destination.',
+      },
+      {
+        title: 'Travel without barriers',
+        icon: 'compass' as const,
+        description:
+          'Making international travel easier for Africans, and Africa easier to discover for visitors.',
+      },
+      {
+        title: 'Connected travel',
+        icon: 'sparkles' as const,
+        description: 'Essential travel services brought together in one connected place.',
+      },
+      {
+        title: 'With you throughout',
+        icon: 'heart' as const,
+        description: 'Support before, during and after your journey.',
+      },
+    ],
+    team: [],
+    accreditations: [],
+  }
+}
+
+/** Contact details confirmed in the developer brief. Address and LinkedIn link are not yet known. */
+export const contactFromBrief = {
+  email: 'info@voyaafrikatravels.com',
+  phone: '+234 808 037 1703',
+  whatsapp: '+234 915 189 5365',
+  instagram: 'https://www.instagram.com/voyaafrika',
+}
+
 export async function seedSiteContent(payload: Payload, { reset = false } = {}) {
   // FAQs
   const existingFaqs = await payload.count({ collection: 'faqs' })
@@ -285,53 +343,28 @@ export async function seedSiteContent(payload: Payload, { reset = false } = {}) 
     })
     await payload.updateGlobal({
       slug: 'about-page',
-      data: {
-        sample: true,
-        intro:
-          'VoyaAfrika brings flights, hotels, tours, vacations, transfers and visa support together in one place, with strong African roots and a world of destinations.',
-        storyHeading: 'Our story',
-        story: richText([
-          'VoyaAfrika was founded to make travel across Africa and beyond simpler, safer and more inspiring. Too often, planning a trip means juggling different agents, websites and payment methods. We bring everything together in one connected platform.',
-          'From a weekend at Victoria Falls to a once-in-a-lifetime safari, a beach escape in Zanzibar or a city break in London, our team handles the details so you can focus on the journey.',
-          'We are proud of our African roots. We know the destinations, the people and the practicalities, and we want every traveller to discover the continent with confidence.',
-        ]),
-        image: photo.docs[0]?.id,
-        mission:
-          'To make travel planning simple and trustworthy, with clear prices, secure payments and real people ready to help.',
-        vision:
-          'To be the most trusted way for travellers to explore Africa and to discover the world from Africa.',
-        stats: [
-          { value: '6', label: 'Travel services in one place' },
-          { value: '54', label: 'African countries to explore' },
-          { value: '24/7', label: 'Online trip tracking' },
-          { value: '1', label: 'Team from enquiry to return' },
-        ],
-        values: [
-          {
-            title: 'Rooted in Africa',
-            icon: 'globe',
-            description: 'Local knowledge and trusted partners across the continent.',
-          },
-          {
-            title: 'Clear and honest',
-            icon: 'shield',
-            description: 'Transparent prices, secure payments and no hidden surprises.',
-          },
-          {
-            title: 'Personal service',
-            icon: 'heart',
-            description: 'Real travel specialists who listen and plan around you.',
-          },
-          {
-            title: 'Inspiring journeys',
-            icon: 'compass',
-            description: 'Experiences that stay with you long after you return.',
-          },
-        ],
-        team: [],
-        accreditations: [],
-      },
+      data: { ...aboutFromBrief(), image: photo.docs[0]?.id },
     })
-    payload.logger.info('Filled the About page with sample content')
+    payload.logger.info('Filled the About page with the story from the developer brief')
   }
+
+  // Contact details (only fills empty fields; never overwrites what staff entered)
+  await fillContactDetails(payload)
+}
+
+export async function fillContactDetails(payload: Payload) {
+  const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+  const c = contactFromBrief
+  await payload.updateGlobal({
+    slug: 'site-settings',
+    data: {
+      contact: {
+        ...settings.contact,
+        email: settings.contact?.email || c.email,
+        phone: settings.contact?.phone || c.phone,
+        whatsapp: settings.contact?.whatsapp || c.whatsapp,
+      },
+      social: { ...settings.social, instagram: settings.social?.instagram || c.instagram },
+    },
+  })
 }

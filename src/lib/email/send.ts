@@ -2,11 +2,20 @@ import type { Payload } from 'payload'
 
 import type { Email } from './templates'
 
-/** Sends an email without ever failing the caller: email problems are logged, not thrown. */
+/**
+ * Sends an email without ever failing the caller: email problems are logged, not thrown.
+ * Replies go to EMAIL_REPLY_TO (the support@ mailbox), since the sending address isn't read.
+ */
 export async function sendEmail(payload: Payload, to: string | null | undefined, email: Email) {
   if (!to) return false
   try {
-    await payload.sendEmail({ to, subject: email.subject, html: email.html, text: email.text })
+    await payload.sendEmail({
+      to,
+      replyTo: process.env.EMAIL_REPLY_TO || undefined,
+      subject: email.subject,
+      html: email.html,
+      text: email.text,
+    })
     return true
   } catch (err) {
     payload.logger.error({ err, to, subject: email.subject }, 'Email failed to send')

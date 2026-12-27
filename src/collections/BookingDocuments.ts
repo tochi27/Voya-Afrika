@@ -2,7 +2,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin, isStaff, staffOrOwnCustomer } from '@/access'
+import { customerTeamOrOwnCustomer, isAdmin, isOperations } from '@/access'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -22,9 +22,9 @@ export const BookingDocuments: CollectionConfig = {
     group: 'Customers',
   },
   access: {
-    read: staffOrOwnCustomer('customer'),
-    create: isStaff,
-    update: isStaff,
+    read: customerTeamOrOwnCustomer('customer'),
+    create: isOperations,
+    update: isOperations,
     delete: isAdmin,
   },
   upload: {

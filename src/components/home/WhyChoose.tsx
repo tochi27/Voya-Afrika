@@ -6,31 +6,31 @@ const pillars = [
   {
     icon: Layers,
     title: 'Convenience',
-    text: 'Flights, hotels, tours, transfers and visa support in one place — no juggling between sites.',
+    text: 'Essential travel services brought together in one place, with more added as we grow.',
     accent: 'bg-green-50 text-green-600',
   },
   {
     icon: Compass,
     title: 'Discovery',
-    text: 'Hand-picked destinations and experiences across Africa and beyond, curated by people who know them.',
+    text: 'Destination guides and travel ideas across Africa and beyond, to help you plan with confidence.',
     accent: 'bg-orange-50 text-orange-600',
   },
   {
     icon: Globe2,
     title: 'Accessibility',
-    text: 'Clear pricing, local payment options and support that understands where you are travelling from.',
+    text: 'Prices in naira or US dollars, and a team that understands where you are travelling from.',
     accent: 'bg-sky-50 text-sky-600',
   },
   {
     icon: ShieldCheck,
     title: 'Trust',
-    text: 'Secure checkout, transparent booking conditions and a real team behind every reservation.',
+    text: 'Clear booking conditions, and we always tell you when one of our partners handles your booking.',
     accent: 'bg-gold-100 text-gold-600',
   },
   {
     icon: Route,
     title: 'Connected travel',
-    text: 'Your itinerary, bookings, documents and trip updates together — from planning to touchdown.',
+    text: 'Your enquiries, bookings and trip details together in one account, before, during and after your journey.',
     accent: 'bg-green-50 text-green-600',
   },
 ]
@@ -47,8 +47,8 @@ export function WhyChoose() {
             Travel made simpler, from first idea to safe return
           </Reveal>
           <Reveal as="p" delay={0.1} className="mt-4 text-charcoal-soft">
-            We bring the travel services you need into one connected platform — with strong African
-            roots and a global outlook.
+            We are building one connected place to plan your travel — with strong African roots and
+            a global outlook.
           </Reveal>
         </div>
 

@@ -6,24 +6,8 @@ import type { Tour, Vacation } from '@/payload-types'
 
 import { getPayloadClient } from './payload'
 
-export const TOUR_CATEGORIES = [
-  { value: 'safari', label: 'Safari & wildlife' },
-  { value: 'beach', label: 'Beach' },
-  { value: 'culture', label: 'Culture & heritage' },
-  { value: 'adventure', label: 'Adventure' },
-  { value: 'city', label: 'City tour' },
-  { value: 'food', label: 'Food & drink' },
-] as const
-
-export const VACATION_TYPES = [
-  { value: 'honeymoon', label: 'Honeymoon' },
-  { value: 'family', label: 'Family' },
-  { value: 'luxury', label: 'Luxury' },
-  { value: 'beach', label: 'Beach' },
-  { value: 'adventure', label: 'Adventure' },
-  { value: 'weekend', label: 'Weekend getaway' },
-  { value: 'international', label: 'International' },
-] as const
+export { TOUR_CATEGORIES, VACATION_TYPES } from './package-types'
+import { TOUR_CATEGORIES, VACATION_TYPES } from './package-types'
 
 export const DURATIONS = [
   { value: 'short', label: 'Up to 3 days', range: [1, 3] },
@@ -53,6 +37,16 @@ type Kind = 'tours' | 'vacations'
 /** Reads the first value of a search param safely. */
 export function param(v: string | string[] | undefined) {
   return Array.isArray(v) ? v[0] : v
+}
+
+/** How many offerings of this kind are live at all, before any filters. */
+export async function countPublished(kind: Kind) {
+  const payload = await getPayloadClient()
+  const { totalDocs } = await payload.count({
+    collection: kind,
+    where: { _status: { equals: 'published' } },
+  })
+  return totalDocs
 }
 
 export async function getListingDestinations(kind: Kind) {

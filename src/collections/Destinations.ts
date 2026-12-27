@@ -1,13 +1,13 @@
 import type { CollectionConfig } from 'payload'
 
 import { isContentEditor, publishedOrStaff } from '@/access'
+import { sampleField } from '@/fields/sample'
 import { slugField } from '@/fields/slug'
 
 export const Destinations: CollectionConfig = {
   slug: 'destinations',
   admin: {
-    description:
-      'Places featured on the homepage and linked from tours and vacations.',
+    description: 'Places featured on the homepage and linked from tours and vacations.',
     useAsTitle: 'name',
     defaultColumns: ['name', 'country', 'region', 'featured', '_status'],
     group: 'Travel',
@@ -22,11 +22,18 @@ export const Destinations: CollectionConfig = {
   fields: [
     { name: 'name', type: 'text', required: true },
     slugField('name'),
+    sampleField({
+      description:
+        'Sample written for the preview. The brief asks for an approved list of 10–15 launch destinations from VoyaAfrika. Untick once this one is approved.',
+    }),
     {
-    name: 'featured',
-    type: 'checkbox',
-    admin: { position: 'sidebar', components: { Cell: '/components/admin/StatusCell#YesNoCell' } },
-  },
+      name: 'featured',
+      type: 'checkbox',
+      admin: {
+        position: 'sidebar',
+        components: { Cell: '/components/admin/StatusCell#YesNoCell' },
+      },
+    },
     {
       type: 'row',
       fields: [

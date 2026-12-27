@@ -30,7 +30,7 @@ export function earliestTravelDay() {
   return d.toISOString().slice(0, 10)
 }
 
-/** A published package that can be booked and paid for online, or null. */
+/** A published, approved package that can be booked and paid for online, or null. */
 export async function getBookablePackage(kind: PackageKind, slug: string) {
   const payload = await getPayloadClient()
   const { docs } = await payload.find({
@@ -40,11 +40,28 @@ export async function getBookablePackage(kind: PackageKind, slug: string) {
     },
     limit: 1,
     depth: 1,
-    overrideAccess: false,
+    // Published-only is enforced by the query above. Full access is needed so the partner
+    // (staff-only collection) is populated for the approval check.
+    overrideAccess: true,
   })
   const pkg = docs[0] as Tour | Vacation | undefined
-  if (!pkg || pkg.bookingMode !== 'direct' || !pkg.priceFrom || pkg.priceFrom <= 0) return null
-  return pkg
+  return pkg && canPayOnline(pkg) ? pkg : null
+}
+
+/**
+ * Online payment is only offered for offerings VoyaAfrika is authorised to sell and can fulfil:
+ * approved by staff, priced, real (not sample) and fulfilled by an active partner.
+ * Needs the package loaded with depth >= 1 so the partner is populated.
+ */
+export function canPayOnline(pkg: Tour | Vacation) {
+  return (
+    pkg.bookingMode === 'direct' &&
+    Boolean(pkg.directApproved) &&
+    !pkg.sample &&
+    (pkg.priceFrom ?? 0) > 0 &&
+    typeof pkg.partner === 'object' &&
+    pkg.partner?.status === 'active'
+  )
 }
 
 export type Departure = { date: string; seatsLeft: number | null }

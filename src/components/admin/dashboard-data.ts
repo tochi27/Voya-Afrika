@@ -1,4 +1,4 @@
-import type { Payload } from 'payload'
+import type { Payload, Where } from 'payload'
 
 import { formatMoney } from '@/lib/format'
 
@@ -32,10 +32,22 @@ export type ChecklistItem = {
 
 export type DashboardData = Awaited<ReturnType<typeof getDashboardData>>
 
+const activePartner = (service: 'flights' | 'hotels'): Where => ({
+  and: [
+    { status: { equals: 'active' } },
+    { services: { in: [service] } },
+    { integration: { not_equals: 'manual' } },
+  ],
+})
+
 export async function getDashboardData(payload: Payload) {
   const now = Date.now()
   const since30 = new Date(now - 30 * DAY).toISOString()
-  const monthStart = new Date(new Date(now).getFullYear(), new Date(now).getMonth(), 1).toISOString()
+  const monthStart = new Date(
+    new Date(now).getFullYear(),
+    new Date(now).getMonth(),
+    1,
+  ).toISOString()
 
   const [
     newEnquiries,
@@ -54,6 +66,10 @@ export async function getDashboardData(payload: Payload) {
     placeholders,
     stockPhotos,
     testimonials,
+    approvedDestinations,
+    reviewedPosts,
+    flightPartners,
+    hotelPartners,
   ] = await Promise.all([
     payload.count({ collection: 'enquiries', where: { status: { equals: 'new' } } }),
     payload.count({
@@ -68,7 +84,10 @@ export async function getDashboardData(payload: Payload) {
       select: { currency: true, payment: { amountPaid: true } },
     }),
     payload.count({ collection: 'customers' }),
-    payload.count({ collection: 'customers', where: { createdAt: { greater_than_equal: monthStart } } }),
+    payload.count({
+      collection: 'customers',
+      where: { createdAt: { greater_than_equal: monthStart } },
+    }),
     payload.find({ collection: 'enquiries', sort: '-createdAt', limit: 5, depth: 0 }),
     payload.find({ collection: 'bookings', sort: '-createdAt', limit: 5, depth: 0 }),
     payload.findGlobal({ slug: 'site-settings', depth: 0 }),
@@ -80,6 +99,16 @@ export async function getDashboardData(payload: Payload) {
     payload.count({ collection: 'media', where: { credit: { equals: PLACEHOLDER_CREDIT } } }),
     payload.count({ collection: 'media', where: { sourceUrl: { contains: 'wikimedia.org' } } }),
     payload.count({ collection: 'testimonials', where: { approved: { equals: true } } }),
+    payload.count({
+      collection: 'destinations',
+      where: { and: [{ _status: { equals: 'published' } }, { sample: { not_equals: true } }] },
+    }),
+    payload.count({
+      collection: 'posts',
+      where: { and: [{ _status: { equals: 'published' } }, { sample: { not_equals: true } }] },
+    }),
+    payload.count({ collection: 'partners', where: activePartner('flights') }),
+    payload.count({ collection: 'partners', where: activePartner('hotels') }),
   ])
 
   // Revenue received in the last 30 days, per currency.
@@ -115,8 +144,37 @@ export async function getDashboardData(payload: Payload) {
     {
       label: 'About page',
       done: !about.sample,
-      detail: about.sample ? 'Still sample text. Add the company story and team.' : 'Real content in place.',
+      detail: about.sample
+        ? 'Still sample text. Add the company story and team.'
+        : 'Real content in place.',
       href: '/admin/globals/about-page',
+    },
+    {
+      label: 'Destinations',
+      done: approvedDestinations.totalDocs >= 10,
+      detail:
+        approvedDestinations.totalDocs >= 10
+          ? `${approvedDestinations.totalDocs} approved destinations live.`
+          : `${approvedDestinations.totalDocs} approved so far. The brief plans 10–15 from VoyaAfrika's list; untick "Sample text" on each approved one.`,
+      href: '/admin/collections/destinations',
+    },
+    {
+      label: 'Blog articles',
+      done: reviewedPosts.totalDocs >= 4,
+      detail:
+        reviewedPosts.totalDocs >= 4
+          ? `${reviewedPosts.totalDocs} reviewed articles live.`
+          : `${reviewedPosts.totalDocs} reviewed so far. Plan 4–6 original, reviewed articles for launch.`,
+      href: '/admin/collections/posts',
+    },
+    {
+      label: 'Flight and hotel partners',
+      done: flightPartners.totalDocs > 0 && hotelPartners.totalDocs > 0,
+      detail:
+        flightPartners.totalDocs > 0 && hotelPartners.totalDocs > 0
+          ? 'Partner search is live for flights and hotels.'
+          : `Waiting on approved affiliate accounts (flights: ${flightPartners.totalDocs ? 'live' : 'not yet'}, hotels: ${hotelPartners.totalDocs ? 'live' : 'not yet'}). Until then, the pages take requests for the team.`,
+      href: '/admin/collections/partners',
     },
     {
       label: 'FAQs',
@@ -219,7 +277,11 @@ export async function getDashboardData(payload: Payload) {
 
 function greetingFor(d: Date) {
   const hour = Number(
-    new Intl.DateTimeFormat('en-GB', { hour: 'numeric', hour12: false, timeZone: 'Africa/Lagos' }).format(d),
+    new Intl.DateTimeFormat('en-GB', {
+      hour: 'numeric',
+      hour12: false,
+      timeZone: 'Africa/Lagos',
+    }).format(d),
   )
   return hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening'
 }

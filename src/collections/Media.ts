@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { anyone, isContentEditor } from '@/access'
+import { anyone, canEditOfferings, isContentEditor } from '@/access'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -11,8 +11,9 @@ export const Media: CollectionConfig = {
   },
   access: {
     read: anyone,
-    create: isContentEditor,
-    update: isContentEditor,
+    // Operations also add photos for partner tours and packages.
+    create: canEditOfferings,
+    update: canEditOfferings,
     delete: isContentEditor,
   },
   fields: [

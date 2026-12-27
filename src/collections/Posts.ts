@@ -1,14 +1,14 @@
 import type { CollectionConfig } from 'payload'
 
 import { isContentEditor, publishedOrStaff } from '@/access'
+import { sampleField } from '@/fields/sample'
 import { slugField } from '@/fields/slug'
 
 export const Posts: CollectionConfig = {
   slug: 'posts',
   labels: { singular: 'Blog post', plural: 'Blog posts' },
   admin: {
-    description:
-      'Articles for the Travel Blog. Save as draft until ready to publish.',
+    description: 'Articles for the Travel Blog. Save as draft until ready to publish.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'category', 'publishedAt', '_status'],
     group: 'Content',
@@ -23,6 +23,10 @@ export const Posts: CollectionConfig = {
   fields: [
     { name: 'title', type: 'text', required: true },
     slugField(),
+    sampleField({
+      description:
+        'Sample written for the preview, not a reviewed article. Sample articles are hidden from search engines. The brief asks for 4–6 original, reviewed articles at launch.',
+    }),
     {
       name: 'category',
       type: 'select',

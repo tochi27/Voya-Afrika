@@ -96,7 +96,6 @@ export default async function ContactPage() {
                   'Planning a new trip',
                   'An existing booking',
                   'Flights or hotels',
-                  'Visa services',
                   'Partnerships',
                   'Something else',
                 ],

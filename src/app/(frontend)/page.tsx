@@ -2,9 +2,8 @@ import Link from 'next/link'
 import {
   ArrowUpRight,
   BedDouble,
-  Car,
   Compass,
-  FileCheck2,
+  BookOpen,
   MapPinned,
   Palmtree,
   Plane,
@@ -27,62 +26,89 @@ import {
   getLatestPosts,
   mediaUrl,
 } from '@/lib/payload'
+import { getServicePartner } from '@/lib/referrals'
 
 // Re-fetch CMS content at most once a minute.
 export const revalidate = 60
 
-const services = [
+// Honest launch status for each service (brief §3): flights and hotels come first through
+// affiliate partners; tours and holidays are handled by the team on enquiry. Visa assistance and
+// transfers are not advertised until their scope is confirmed.
+type ServiceStatus = 'soon' | 'enquire' | null
+
+const services: {
+  title: string
+  href: string
+  icon: typeof Plane
+  text: string
+  status: ServiceStatus
+}[] = [
   {
     title: 'Flights',
     href: '/flights',
     icon: Plane,
-    text: 'Compare fares across Africa and worldwide.',
+    text: 'Flights across Africa and worldwide, through approved booking partners.',
+    status: 'soon',
   },
   {
     title: 'Hotels',
     href: '/hotels',
     icon: BedDouble,
-    text: 'From boutique lodges to city hotels.',
+    text: 'From boutique lodges to city hotels, through approved booking partners.',
+    status: 'soon',
   },
   {
     title: 'Tours',
     href: '/tours',
     icon: Compass,
-    text: 'Safaris, culture and adventure, curated.',
+    text: 'Safaris, culture and adventure with partner tour operators.',
+    status: 'enquire',
   },
   {
     title: 'Vacations',
     href: '/vacations',
     icon: Palmtree,
-    text: 'Honeymoons, family and luxury packages.',
+    text: 'Honeymoon, family and beach holidays, planned with you.',
+    status: 'enquire',
   },
   {
-    title: 'Airport Transfers',
-    href: '/airport-transfers',
-    icon: Car,
-    text: 'Reliable pickups, door to door.',
-  },
-  {
-    title: 'Visa Services',
-    href: '/visa-services',
-    icon: FileCheck2,
-    text: 'Requirements, checklists and assistance.',
+    title: 'Travel Ideas',
+    href: '/blog',
+    icon: BookOpen,
+    text: 'Destination guides and tips to help you plan.',
+    status: null,
   },
   {
     title: 'Trip Tracker',
     href: '/trip-tracker',
     icon: MapPinned,
-    text: 'Your itinerary and journey updates.',
+    text: 'Check your booking status and itinerary.',
+    status: null,
   },
 ]
 
+const statusBadge: Record<Exclude<ServiceStatus, null>, { label: string; className: string }> = {
+  soon: { label: 'Coming soon', className: 'bg-sky-50 text-sky-600' },
+  enquire: { label: 'Enquire with our team', className: 'bg-orange-50 text-orange-600' },
+}
+
 export default async function HomePage() {
-  const [destinations, experiences, posts, testimonials] = await Promise.all([
-    getFeaturedDestinations(),
-    getFeaturedExperiences(),
-    getLatestPosts(3),
-    getApprovedTestimonials(),
-  ])
+  const [destinations, experiences, posts, testimonials, flightPartner, hotelPartner] =
+    await Promise.all([
+      getFeaturedDestinations(),
+      getFeaturedExperiences(),
+      getLatestPosts(3),
+      getApprovedTestimonials(),
+      getServicePartner('flights'),
+      getServicePartner('hotels'),
+    ])
+  const live = { flights: Boolean(flightPartner), hotels: Boolean(hotelPartner) }
+  // Flights and hotels lose their "Coming soon" badge once a partner is active.
+  const serviceCards = services.map((s) =>
+    (s.href === '/flights' && live.flights) || (s.href === '/hotels' && live.hotels)
+      ? { ...s, status: null }
+      : s,
+  )
 
   const destinationCards = destinations.map((d) => ({
     id: d.id,
@@ -109,7 +135,7 @@ export default async function HomePage() {
 
       {/* B. Search widget */}
       <section className="container-site relative z-10 -mt-28">
-        <SearchWidget />
+        <SearchWidget live={live} />
       </section>
 
       {/* C. Featured destinations */}
@@ -119,7 +145,6 @@ export default async function HomePage() {
             eyebrow="Featured destinations"
             title="Explore Africa. Discover the world."
             intro="From island beaches and savannah plains to the world's great cities — start with a place that calls to you."
-            link={{ href: '/tours', label: 'See all destinations' }}
           />
           <FeaturedDestinations destinations={destinationCards} />
         </section>
@@ -129,10 +154,11 @@ export default async function HomePage() {
       <section className="container-site py-24">
         <SectionHeading
           eyebrow="Explore our services"
-          title="Everything your journey needs, in one place"
+          title="Plan your journey with us"
+          intro="Flights and hotels through trusted booking partners are launching first. For tours and holidays, our team will help you plan."
         />
-        <Stagger as="ul" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {services.map(({ title, href, icon: Icon, text }) => (
+        <Stagger as="ul" className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {serviceCards.map(({ title, href, icon: Icon, text, status }) => (
             <StaggerItem as="li" key={href}>
               <Link
                 href={href}
@@ -147,6 +173,13 @@ export default async function HomePage() {
                 />
                 <h3 className="mt-4 text-lg">{title}</h3>
                 <p className="mt-1 text-sm text-charcoal-soft">{text}</p>
+                {status && (
+                  <span
+                    className={`mt-4 inline-flex w-fit rounded-full px-2.5 py-0.5 text-xs font-semibold ${statusBadge[status].className}`}
+                  >
+                    {statusBadge[status].label}
+                  </span>
+                )}
                 {/* Sweep line along the bottom edge on hover */}
                 <span
                   aria-hidden

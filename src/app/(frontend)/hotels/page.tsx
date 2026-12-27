@@ -1,19 +1,16 @@
 import type { Metadata } from 'next'
 
-import { PageStub } from '@/components/layout/PageStub'
+import { ServicePage } from '@/components/travel/ServicePage'
 
-export const metadata: Metadata = { title: 'Hotels' }
+export const metadata: Metadata = {
+  title: 'Hotels',
+  description:
+    'Hotels through approved booking partners, or send a request to the VoyaAfrika team.',
+}
+
+// Picks up a newly activated partner within a minute.
+export const revalidate = 60
 
 export default function Page() {
-  return (
-    <PageStub
-      title="Hotels"
-      intro="Find the right place to stay, from safari lodges to city hotels."
-      planned={[
-        'Destination, dates, guests and rooms',
-        'Photos, amenities and ratings',
-        'Availability and pricing via partners',
-      ]}
-    />
-  )
+  return <ServicePage service="hotels" />
 }

@@ -71,6 +71,7 @@ export interface Config {
     destinations: Destination;
     tours: Tour;
     vacations: Vacation;
+    partners: Partner;
     posts: Post;
     faqs: Faq;
     'legal-pages': LegalPage;
@@ -79,6 +80,7 @@ export interface Config {
     enquiries: Enquiry;
     bookings: Booking;
     'booking-documents': BookingDocument;
+    referrals: Referral;
     customers: Customer;
     users: User;
     'payload-kv': PayloadKv;
@@ -95,6 +97,7 @@ export interface Config {
     destinations: DestinationsSelect<false> | DestinationsSelect<true>;
     tours: ToursSelect<false> | ToursSelect<true>;
     vacations: VacationsSelect<false> | VacationsSelect<true>;
+    partners: PartnersSelect<false> | PartnersSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     faqs: FaqsSelect<false> | FaqsSelect<true>;
     'legal-pages': LegalPagesSelect<false> | LegalPagesSelect<true>;
@@ -103,6 +106,7 @@ export interface Config {
     enquiries: EnquiriesSelect<false> | EnquiriesSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
     'booking-documents': BookingDocumentsSelect<false> | BookingDocumentsSelect<true>;
+    referrals: ReferralsSelect<false> | ReferralsSelect<true>;
     customers: CustomersSelect<false> | CustomersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -181,6 +185,10 @@ export interface Destination {
    * Leave blank to generate from the title.
    */
   slug?: string | null;
+  /**
+   * Sample written for the preview. The brief asks for an approved list of 10–15 launch destinations from VoyaAfrika. Untick once this one is approved.
+   */
+  sample?: boolean | null;
   featured?: boolean | null;
   country: string;
   region:
@@ -284,7 +292,7 @@ export interface Media {
   };
 }
 /**
- * Guided trips. Set "Booking mode" to take payment online or to collect enquiries.
+ * Guided trips from partner operators. Add only partner-approved details; "Booking mode" sets enquiry, partner referral or online payment.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tours".
@@ -297,6 +305,10 @@ export interface Tour {
    */
   slug?: string | null;
   featured?: boolean | null;
+  /**
+   * Sample written for the preview, not a real offering. Keep sample items unpublished: the brief does not allow invented packages, prices or availability.
+   */
+  sample?: boolean | null;
   categories: ('safari' | 'beach' | 'culture' | 'adventure' | 'city' | 'food')[];
   destination?: (number | null) | Destination;
   summary: string;
@@ -338,10 +350,27 @@ export interface Tour {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Only a price the partner has approved.
+   */
   priceFrom?: number | null;
   currency: 'NGN' | 'USD';
-  bookingMode: 'direct' | 'enquiry' | 'partner';
+  /**
+   * Who fulfils this offering. Customers see the partner name and its deposit, payment and cancellation terms.
+   */
+  partner?: (number | null) | Partner;
+  /**
+   * Enquiry only is the safe default. Partner referral shows a notice before the customer leaves VoyaAfrika. Pay online only when VoyaAfrika can sell and fulfil this offering itself.
+   */
+  bookingMode: 'enquiry' | 'partner' | 'direct';
+  /**
+   * The partner’s page for this exact offering, with your tracking code. Falls back to the partner’s referral link.
+   */
   partnerUrl?: string | null;
+  /**
+   * Required for online payment. The partner must have approved the itinerary, price, availability and terms.
+   */
+  directApproved?: boolean | null;
   /**
    * Fixed departure dates. Leave empty for on-request.
    */
@@ -357,7 +386,52 @@ export interface Tour {
   _status?: ('draft' | 'published') | null;
 }
 /**
- * Holiday packages such as beach, honeymoon and city breaks.
+ * Suppliers and affiliate partners. Tours and packages name the partner that fulfils them; customers see the partner name and booking terms.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners".
+ */
+export interface Partner {
+  id: number;
+  /**
+   * Shown to customers, e.g. "Booking.com".
+   */
+  name: string;
+  /**
+   * Only active partners can receive referrals or direct bookings.
+   */
+  status: 'onboarding' | 'active' | 'paused' | 'ended';
+  /**
+   * Leave blank to generate from the title.
+   */
+  slug?: string | null;
+  services: ('flights' | 'hotels' | 'tours' | 'vacations' | 'transfers' | 'visa')[];
+  website?: string | null;
+  terms?: {
+    deposit?: string | null;
+    payment?: string | null;
+    cancellation?: string | null;
+  };
+  /**
+   * How the website connects to this partner. Referral link: customers are sent to the partner after a notice. Manual: the team books with the partner.
+   */
+  integration: 'manual' | 'link';
+  /**
+   * The partner’s tracking link. For flight and hotel search, use {origin}, {destination}, {startDate}, {endDate} and {travellers} where the customer’s search should go. A tour’s own partner link is used before this.
+   */
+  linkTemplate?: string | null;
+  internal?: {
+    contactName?: string | null;
+    contactEmail?: string | null;
+    contactPhone?: string | null;
+    commission?: string | null;
+    agreementNotes?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Holiday packages from partner operators. Add only partner-approved details, prices and availability.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "vacations".
@@ -370,6 +444,10 @@ export interface Vacation {
    */
   slug?: string | null;
   featured?: boolean | null;
+  /**
+   * Sample written for the preview, not a real offering. Keep sample items unpublished: the brief does not allow invented packages, prices or availability.
+   */
+  sample?: boolean | null;
   packageTypes: ('honeymoon' | 'family' | 'luxury' | 'beach' | 'adventure' | 'weekend' | 'international')[];
   destination?: (number | null) | Destination;
   summary: string;
@@ -411,10 +489,27 @@ export interface Vacation {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Only a price the partner has approved.
+   */
   priceFrom?: number | null;
   currency: 'NGN' | 'USD';
-  bookingMode: 'direct' | 'enquiry' | 'partner';
+  /**
+   * Who fulfils this offering. Customers see the partner name and its deposit, payment and cancellation terms.
+   */
+  partner?: (number | null) | Partner;
+  /**
+   * Enquiry only is the safe default. Partner referral shows a notice before the customer leaves VoyaAfrika. Pay online only when VoyaAfrika can sell and fulfil this offering itself.
+   */
+  bookingMode: 'enquiry' | 'partner' | 'direct';
+  /**
+   * The partner’s page for this exact offering, with your tracking code. Falls back to the partner’s referral link.
+   */
   partnerUrl?: string | null;
+  /**
+   * Required for online payment. The partner must have approved the itinerary, price, availability and terms.
+   */
+  directApproved?: boolean | null;
   /**
    * Fixed departure dates. Leave empty for on-request.
    */
@@ -442,6 +537,10 @@ export interface Post {
    * Leave blank to generate from the title.
    */
   slug?: string | null;
+  /**
+   * Sample written for the preview, not a reviewed article. Sample articles are hidden from search engines. The brief asks for 4–6 original, reviewed articles at launch.
+   */
+  sample?: boolean | null;
   category: 'guide' | 'tips' | 'stories' | 'news';
   publishedAt?: string | null;
   author?: (number | null) | User;
@@ -477,9 +576,9 @@ export interface User {
   id: number;
   name: string;
   /**
-   * The first account created is always an Admin.
+   * Roles proposed in the developer brief; final permissions to be confirmed by VoyaAfrika. The first account is always a Super Administrator.
    */
-  role: 'admin' | 'editor' | 'agent';
+  role: 'admin' | 'operations' | 'agent' | 'editor';
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -617,7 +716,7 @@ export interface Testimonial {
  */
 export interface Enquiry {
   id: number;
-  type: 'tour' | 'vacation' | 'transfer' | 'visa' | 'visa-consultation' | 'support' | 'general';
+  type: 'flight' | 'hotel' | 'tour' | 'vacation' | 'transfer' | 'visa' | 'visa-consultation' | 'support' | 'general';
   status: 'new' | 'in-progress' | 'quoted' | 'converted' | 'closed';
   name: string;
   email: string;
@@ -711,6 +810,30 @@ export interface Booking {
   reference?: string | null;
   status: 'pending' | 'confirmed' | 'completed' | 'cancellation-requested' | 'cancelled';
   paymentStatus: 'unpaid' | 'deposit' | 'paid' | 'failed' | 'refund-pending' | 'refunded';
+  /**
+   * How this booking came about: paid online with VoyaAfrika, made on a partner’s site after a referral, or arranged by the team from an enquiry.
+   */
+  pathway: 'direct' | 'referral' | 'enquiry';
+  /**
+   * The partner that fulfils this booking.
+   */
+  supplier?: (number | null) | Partner;
+  supplierStatus?: ('not-sent' | 'requested' | 'confirmed' | 'declined' | 'cancelled') | null;
+  /**
+   * Supplier booking IDs, airline PNRs, hotel confirmations, ticket numbers.
+   */
+  externalReferences?:
+    | {
+        kind: 'supplier' | 'pnr' | 'ticket' | 'hotel' | 'other';
+        value: string;
+        note?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The enquiry this booking was arranged from, if any.
+   */
+  sourceEnquiry?: (number | null) | Enquiry;
   /**
    * Leave empty for guest bookings. Linking a customer shows the booking in their account.
    */
@@ -823,6 +946,34 @@ export interface BookingDocument {
   focalY?: number | null;
 }
 /**
+ * Each time a customer continued from VoyaAfrika to a partner’s website. Recorded automatically.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "referrals".
+ */
+export interface Referral {
+  id: number;
+  partner: number | Partner;
+  itemType: 'tour' | 'vacation' | 'flight' | 'hotel';
+  itemTitle: string;
+  item?:
+    | ({
+        relationTo: 'tours';
+        value: number | Tour;
+      } | null)
+    | ({
+        relationTo: 'vacations';
+        value: number | Vacation;
+      } | null);
+  /**
+   * Set when the customer was signed in.
+   */
+  customer?: (number | null) | Customer;
+  destinationUrl: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
@@ -859,6 +1010,10 @@ export interface PayloadLockedDocument {
         value: number | Vacation;
       } | null)
     | ({
+        relationTo: 'partners';
+        value: number | Partner;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: number | Post;
       } | null)
@@ -889,6 +1044,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'booking-documents';
         value: number | BookingDocument;
+      } | null)
+    | ({
+        relationTo: 'referrals';
+        value: number | Referral;
       } | null)
     | ({
         relationTo: 'customers';
@@ -957,6 +1116,7 @@ export interface PayloadMigration {
 export interface DestinationsSelect<T extends boolean = true> {
   name?: T;
   slug?: T;
+  sample?: T;
   featured?: T;
   country?: T;
   region?: T;
@@ -990,6 +1150,7 @@ export interface ToursSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   featured?: T;
+  sample?: T;
   categories?: T;
   destination?: T;
   summary?: T;
@@ -1019,8 +1180,10 @@ export interface ToursSelect<T extends boolean = true> {
       };
   priceFrom?: T;
   currency?: T;
+  partner?: T;
   bookingMode?: T;
   partnerUrl?: T;
+  directApproved?: T;
   availability?:
     | T
     | {
@@ -1040,6 +1203,7 @@ export interface VacationsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   featured?: T;
+  sample?: T;
   packageTypes?: T;
   destination?: T;
   summary?: T;
@@ -1069,8 +1233,10 @@ export interface VacationsSelect<T extends boolean = true> {
       };
   priceFrom?: T;
   currency?: T;
+  partner?: T;
   bookingMode?: T;
   partnerUrl?: T;
+  directApproved?: T;
   availability?:
     | T
     | {
@@ -1084,11 +1250,43 @@ export interface VacationsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "partners_select".
+ */
+export interface PartnersSelect<T extends boolean = true> {
+  name?: T;
+  status?: T;
+  slug?: T;
+  services?: T;
+  website?: T;
+  terms?:
+    | T
+    | {
+        deposit?: T;
+        payment?: T;
+        cancellation?: T;
+      };
+  integration?: T;
+  linkTemplate?: T;
+  internal?:
+    | T
+    | {
+        contactName?: T;
+        contactEmail?: T;
+        contactPhone?: T;
+        commission?: T;
+        agreementNotes?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  sample?: T;
   category?: T;
   publishedAt?: T;
   author?: T;
@@ -1228,6 +1426,18 @@ export interface BookingsSelect<T extends boolean = true> {
   reference?: T;
   status?: T;
   paymentStatus?: T;
+  pathway?: T;
+  supplier?: T;
+  supplierStatus?: T;
+  externalReferences?:
+    | T
+    | {
+        kind?: T;
+        value?: T;
+        note?: T;
+        id?: T;
+      };
+  sourceEnquiry?: T;
   customer?: T;
   contact?:
     | T
@@ -1297,6 +1507,20 @@ export interface BookingDocumentsSelect<T extends boolean = true> {
   height?: T;
   focalX?: T;
   focalY?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "referrals_select".
+ */
+export interface ReferralsSelect<T extends boolean = true> {
+  partner?: T;
+  itemType?: T;
+  itemTitle?: T;
+  item?: T;
+  customer?: T;
+  destinationUrl?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

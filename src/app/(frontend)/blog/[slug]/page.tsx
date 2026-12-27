@@ -28,7 +28,13 @@ type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getPost((await params).slug)
-  return post ? { title: post.title, description: post.excerpt } : {}
+  if (!post) return {}
+  // Unreviewed sample articles stay out of search engines (brief §3: reviewed articles only).
+  return {
+    title: post.title,
+    description: post.excerpt,
+    ...(post.sample ? { robots: { index: false } } : {}),
+  }
 }
 
 export default async function PostPage({ params }: Props) {
@@ -51,6 +57,14 @@ export default async function PostPage({ params }: Props) {
             Travel blog
           </Link>
         </StaggerItem>
+        {post.sample && (
+          <StaggerItem
+            as="p"
+            className="mt-6 rounded-xl border border-gold-400/50 bg-gold-100 px-4 py-2 text-xs text-charcoal"
+          >
+            Sample article for the website preview. It has not been reviewed yet.
+          </StaggerItem>
+        )}
         <StaggerItem as="p" className="eyebrow mt-8">
           {postCategoryLabels[post.category]}
           {post.publishedAt && <> · {formatDate(post.publishedAt)}</>}

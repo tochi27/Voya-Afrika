@@ -1,12 +1,12 @@
-import type { CollectionConfig } from 'payload'
+import type { Access, CollectionConfig } from 'payload'
 
-import { isAdmin, isStaffField } from '@/access'
+import { isAdmin, isCustomerTeam, isCustomerTeamField } from '@/access'
 import { sendEmail } from '@/lib/email/send'
 import { passwordResetEmail, welcomeEmail } from '@/lib/email/templates'
 
-const selfOrStaff = ({ req: { user } }: { req: { user: unknown } }) => {
-  const u = user as { collection?: string; id?: string | number } | null
-  if (u?.collection === 'users') return true
+const selfOrCustomerTeam: Access = (args) => {
+  if (isCustomerTeam(args) === true) return true
+  const u = args.req.user as { collection?: string; id?: string | number } | null
   if (u?.collection === 'customers') return { id: { equals: u.id } }
   return false
 }
@@ -15,8 +15,7 @@ const selfOrStaff = ({ req: { user } }: { req: { user: unknown } }) => {
 export const Customers: CollectionConfig = {
   slug: 'customers',
   admin: {
-    description:
-      'Website accounts. Customers manage their own details from their account page.',
+    description: 'Website accounts. Customers manage their own details from their account page.',
     useAsTitle: 'email',
     defaultColumns: ['firstName', 'lastName', 'email', 'phone', 'createdAt'],
     group: 'Customers',
@@ -47,8 +46,8 @@ export const Customers: CollectionConfig = {
   access: {
     admin: () => false,
     create: () => true,
-    read: selfOrStaff,
-    update: selfOrStaff,
+    read: selfOrCustomerTeam,
+    update: selfOrCustomerTeam,
     delete: isAdmin,
   },
   fields: [
@@ -76,7 +75,11 @@ export const Customers: CollectionConfig = {
       name: 'notes',
       label: 'Internal notes',
       type: 'textarea',
-      access: { create: isStaffField, read: isStaffField, update: isStaffField },
+      access: {
+        create: isCustomerTeamField,
+        read: isCustomerTeamField,
+        update: isCustomerTeamField,
+      },
     },
   ],
 }

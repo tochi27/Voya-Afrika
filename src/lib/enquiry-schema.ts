@@ -1,6 +1,8 @@
 /** Shared between the enquiry form (client) and the server action. */
 
 export const ENQUIRY_TYPES = [
+  'flight',
+  'hotel',
   'tour',
   'vacation',
   'transfer',

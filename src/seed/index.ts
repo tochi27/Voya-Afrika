@@ -228,6 +228,7 @@ async function seed() {
           'photo' in d ? d.photo : undefined,
         ),
         location: { lat: d.lat, lng: d.lng },
+        sample: true,
         _status: 'published',
       },
     })
@@ -355,7 +356,10 @@ async function seed() {
         currency: 'USD',
         bookingMode: 'enquiry',
         featured: true,
-        _status: 'published',
+        // Layout samples only: the brief forbids invented packages and prices on the live site,
+        // so these stay unpublished drafts for previewing in the admin.
+        sample: true,
+        _status: 'draft',
       },
     })
   }
@@ -402,11 +406,16 @@ async function seed() {
         currency: 'USD',
         bookingMode: 'enquiry',
         featured: true,
-        _status: 'published',
+        // Layout samples only: the brief forbids invented packages and prices on the live site,
+        // so these stay unpublished drafts for previewing in the admin.
+        sample: true,
+        _status: 'draft',
       },
     })
   }
-  payload.logger.info(`Created ${tours.length} tours and ${vacations.length} vacation packages`)
+  payload.logger.info(
+    `Created ${tours.length} tours and ${vacations.length} vacation packages as unpublished samples`,
+  )
 
   // Blog posts
   const posts = [
@@ -463,6 +472,7 @@ async function seed() {
         excerpt: p.excerpt,
         coverImage: await image(payload, p.title, 'photo' in p ? p.photo : undefined),
         content: richText(p.content),
+        sample: true,
         _status: 'published',
       },
     })

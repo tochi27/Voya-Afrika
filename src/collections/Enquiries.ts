@@ -1,13 +1,12 @@
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin, isStaff } from '@/access'
+import { isAdmin, isCustomerTeam } from '@/access'
 
 /** Every form on the site (tours, transfers, visa, contact, support) lands here. */
 export const Enquiries: CollectionConfig = {
   slug: 'enquiries',
   admin: {
-    description:
-      'Messages from the website forms. Update the status as you work on each one.',
+    description: 'Messages from the website forms. Update the status as you work on each one.',
     useAsTitle: 'name',
     defaultColumns: ['name', 'type', 'status', 'assignedTo', 'createdAt'],
     group: 'Customers',
@@ -15,8 +14,8 @@ export const Enquiries: CollectionConfig = {
   access: {
     // Public forms create enquiries; TODO: add rate limiting / captcha on the form endpoint
     create: () => true,
-    read: isStaff,
-    update: isStaff,
+    read: isCustomerTeam,
+    update: isCustomerTeam,
     delete: isAdmin,
   },
   fields: [
@@ -28,6 +27,8 @@ export const Enquiries: CollectionConfig = {
           type: 'select',
           required: true,
           options: [
+            { label: 'Flight request', value: 'flight' },
+            { label: 'Hotel request', value: 'hotel' },
             { label: 'Tour', value: 'tour' },
             { label: 'Vacation package', value: 'vacation' },
             { label: 'Airport transfer', value: 'transfer' },

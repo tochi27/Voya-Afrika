@@ -1,7 +1,13 @@
 import { randomInt } from 'node:crypto'
 import type { CollectionConfig } from 'payload'
 
-import { isAdmin, isAdminField, isStaff, isStaffField, staffOrOwnCustomer } from '@/access'
+import {
+  customerTeamOrOwnCustomer,
+  isAdmin,
+  isAdminField,
+  isCustomerTeamField,
+  isOperations,
+} from '@/access'
 import { currencyField } from '@/fields/packageFields'
 import { bookingEmailData, bookingRecipient } from '@/lib/email/booking-data'
 import { sendEmail } from '@/lib/email/send'
@@ -19,7 +25,15 @@ export const Bookings: CollectionConfig = {
     description:
       'Online and staff-created bookings. Set status to Confirmed to email the customer.',
     useAsTitle: 'reference',
-    defaultColumns: ['reference', 'itemTitle', 'travelDate', 'status', 'paymentStatus', 'createdAt'],
+    defaultColumns: [
+      'reference',
+      'itemTitle',
+      'pathway',
+      'travelDate',
+      'status',
+      'paymentStatus',
+      'createdAt',
+    ],
     group: 'Customers',
   },
   hooks: {
@@ -62,9 +76,10 @@ export const Bookings: CollectionConfig = {
   },
   access: {
     // Bookings are created server-side by the checkout flow (overrideAccess) or by staff.
-    create: isStaff,
-    read: staffOrOwnCustomer('customer'),
-    update: isStaff,
+    // Operations manage bookings; Customer Support can view them.
+    create: isOperations,
+    read: customerTeamOrOwnCustomer('customer'),
+    update: isOperations,
     delete: isAdmin,
   },
   fields: [
@@ -116,6 +131,89 @@ export const Bookings: CollectionConfig = {
       ],
     },
     {
+      name: 'pathway',
+      type: 'select',
+      required: true,
+      defaultValue: 'enquiry',
+      admin: {
+        description:
+          'How this booking came about: paid online with VoyaAfrika, made on a partner’s site after a referral, or arranged by the team from an enquiry.',
+      },
+      options: [
+        { label: 'Direct (paid with VoyaAfrika)', value: 'direct' },
+        { label: 'Partner referral', value: 'referral' },
+        { label: 'Enquiry (arranged by the team)', value: 'enquiry' },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Supplier',
+      admin: { initCollapsed: false },
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'supplier',
+              type: 'relationship',
+              relationTo: 'partners',
+              admin: { description: 'The partner that fulfils this booking.' },
+            },
+            {
+              name: 'supplierStatus',
+              type: 'select',
+              defaultValue: 'not-sent',
+              admin: { components: { Cell: '/components/admin/StatusCell#StatusCell' } },
+              options: [
+                { label: 'Not sent to supplier', value: 'not-sent' },
+                { label: 'Requested', value: 'requested' },
+                { label: 'Confirmed by supplier', value: 'confirmed' },
+                { label: 'Declined', value: 'declined' },
+                { label: 'Cancelled with supplier', value: 'cancelled' },
+              ],
+            },
+          ],
+        },
+        {
+          name: 'externalReferences',
+          type: 'array',
+          labels: { singular: 'Reference', plural: 'External references' },
+          admin: {
+            description: 'Supplier booking IDs, airline PNRs, hotel confirmations, ticket numbers.',
+          },
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'kind',
+                  type: 'select',
+                  required: true,
+                  defaultValue: 'supplier',
+                  options: [
+                    { label: 'Supplier booking ID', value: 'supplier' },
+                    { label: 'Airline PNR', value: 'pnr' },
+                    { label: 'Ticket number', value: 'ticket' },
+                    { label: 'Hotel confirmation', value: 'hotel' },
+                    { label: 'Other', value: 'other' },
+                  ],
+                },
+                { name: 'value', type: 'text', required: true },
+                { name: 'note', type: 'text' },
+              ],
+            },
+          ],
+        },
+        {
+          name: 'sourceEnquiry',
+          label: 'From enquiry',
+          type: 'relationship',
+          relationTo: 'enquiries',
+          admin: { description: 'The enquiry this booking was arranged from, if any.' },
+        },
+      ],
+    },
+    {
       name: 'customer',
       type: 'relationship',
       relationTo: 'customers',
@@ -162,8 +260,16 @@ export const Bookings: CollectionConfig = {
     {
       type: 'row',
       fields: [
-        { name: 'travelDate', type: 'date', admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } } },
-        { name: 'returnDate', type: 'date', admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } } },
+        {
+          name: 'travelDate',
+          type: 'date',
+          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } },
+        },
+        {
+          name: 'returnDate',
+          type: 'date',
+          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'd MMM yyyy' } },
+        },
         { name: 'travellers', type: 'number', min: 1, defaultValue: 1 },
       ],
     },
@@ -176,7 +282,7 @@ export const Bookings: CollectionConfig = {
           fields: [
             { name: 'fullName', type: 'text', required: true },
             { name: 'dateOfBirth', type: 'date' },
-            { name: 'passportNumber', type: 'text', access: { read: isStaffField } },
+            { name: 'passportNumber', type: 'text', access: { read: isCustomerTeamField } },
           ],
         },
       ],
@@ -237,6 +343,6 @@ export const Bookings: CollectionConfig = {
         },
       ],
     },
-    { name: 'internalNotes', type: 'textarea', access: { read: isStaffField } },
+    { name: 'internalNotes', type: 'textarea', access: { read: isCustomerTeamField } },
   ],
 }

@@ -128,8 +128,8 @@ export function Hero() {
               aria-hidden
             />
           </Link>
-          <Link href="/vacations" className="btn-ghost-light">
-            Start Your Journey
+          <Link href="/contact" className="btn-ghost-light">
+            Plan a Trip With Us
           </Link>
         </motion.div>
       </motion.div>

@@ -13,7 +13,9 @@ import { Enquiries } from './collections/Enquiries'
 import { Faqs } from './collections/Faqs'
 import { LegalPages } from './collections/LegalPages'
 import { Media } from './collections/Media'
+import { Partners } from './collections/Partners'
 import { Posts } from './collections/Posts'
+import { Referrals } from './collections/Referrals'
 import { Testimonials } from './collections/Testimonials'
 import { Tours } from './collections/Tours'
 import { Users } from './collections/Users'
@@ -62,6 +64,7 @@ export default buildConfig({
     Destinations,
     Tours,
     Vacations,
+    Partners,
     // Content
     Posts,
     Faqs,
@@ -72,6 +75,7 @@ export default buildConfig({
     Enquiries,
     Bookings,
     BookingDocuments,
+    Referrals,
     Customers,
     // Admin
     Users,

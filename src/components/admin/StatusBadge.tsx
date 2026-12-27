@@ -20,6 +20,15 @@ const tones: Record<string, Tone> = {
   failed: 'red',
   'refund-pending': 'orange',
   refunded: 'grey',
+  // Partners
+  onboarding: 'sky',
+  active: 'green',
+  paused: 'orange',
+  ended: 'grey',
+  // Supplier status on bookings
+  'not-sent': 'grey',
+  requested: 'sky',
+  declined: 'red',
 }
 
 const labels: Record<string, string> = {
@@ -28,6 +37,7 @@ const labels: Record<string, string> = {
   'cancellation-requested': 'Cancel requested',
   deposit: 'Deposit paid',
   'refund-pending': 'Refund pending',
+  'not-sent': 'Not sent',
 }
 
 export function statusLabel(value: string) {

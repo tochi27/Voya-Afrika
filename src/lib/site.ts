@@ -2,8 +2,7 @@ export const site = {
   name: 'VoyaAfrika',
   legalName: 'VOYAAFRIKA TRAVEL SOLUTIONS',
   tagline: 'Explore Africa | Discover the World.',
-  description:
-    'Discover destinations, compare travel options and plan unforgettable journeys with VoyaAfrika.',
+  description: 'Connecting destinations, cultures and people through travel and technology.',
 }
 
 export type NavItem = { label: string; href: string }
@@ -14,8 +13,6 @@ export const mainNav: NavItem[] = [
   { label: 'Hotels', href: '/hotels' },
   { label: 'Tours', href: '/tours' },
   { label: 'Vacations', href: '/vacations' },
-  { label: 'Airport Transfers', href: '/airport-transfers' },
-  { label: 'Visa Services', href: '/visa-services' },
   { label: 'Trip Tracker', href: '/trip-tracker' },
   { label: 'Travel Blog', href: '/blog' },
   { label: 'Support', href: '/support' },

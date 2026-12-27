@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { isContentEditor, publishedOrStaff } from '@/access'
+import { canEditOfferings, publishedOrStaff } from '@/access'
 import { packageFields } from '@/fields/packageFields'
 
 export const Vacations: CollectionConfig = {
@@ -8,7 +8,7 @@ export const Vacations: CollectionConfig = {
   labels: { singular: 'Vacation package', plural: 'Vacation packages' },
   admin: {
     description:
-      'Holiday packages such as beach, honeymoon and city breaks.',
+      'Holiday packages from partner operators. Add only partner-approved details, prices and availability.',
     useAsTitle: 'title',
     defaultColumns: ['title', 'packageTypes', 'durationDays', 'priceFrom', '_status'],
     group: 'Travel',
@@ -16,9 +16,9 @@ export const Vacations: CollectionConfig = {
   versions: { drafts: true },
   access: {
     read: publishedOrStaff,
-    create: isContentEditor,
-    update: isContentEditor,
-    delete: isContentEditor,
+    create: canEditOfferings,
+    update: canEditOfferings,
+    delete: canEditOfferings,
   },
   fields: packageFields([
     {

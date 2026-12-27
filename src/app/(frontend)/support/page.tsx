@@ -2,15 +2,14 @@ import type { Metadata } from 'next'
 import {
   ArrowRight,
   BookOpenCheck,
-  Car,
   Clock,
   CreditCard,
   FileText,
+  Handshake,
   Mail,
   MapPinned,
   MessageCircle,
   Phone,
-  Stamp,
 } from 'lucide-react'
 import Link from 'next/link'
 
@@ -22,7 +21,7 @@ import { legalNav } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Support',
-  description: 'Get help with bookings, payments, visas, transfers and your VoyaAfrika account.',
+  description: 'Get help with bookings, payments, partner bookings and your VoyaAfrika account.',
 }
 export const revalidate = 300
 
@@ -46,16 +45,16 @@ const topics = [
     href: '/faqs#booking',
   },
   {
-    icon: Stamp,
-    title: 'Visa help',
-    text: 'Requirements, documents and application support.',
-    href: '/visa-services',
+    icon: MessageCircle,
+    title: 'Ask our team',
+    text: 'Questions about a trip, a partner booking or your account.',
+    href: '/contact',
   },
   {
-    icon: Car,
-    title: 'Airport transfers',
-    text: 'Book or change a pickup for your arrival or departure.',
-    href: '/airport-transfers',
+    icon: Handshake,
+    title: 'Booked with a partner?',
+    text: 'Changes, cancellations and refunds for partner bookings are handled by that partner.',
+    href: '/faqs#booking',
   },
   {
     icon: FileText,

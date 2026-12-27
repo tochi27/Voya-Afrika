@@ -1,14 +1,17 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { RichText } from '@payloadcms/richtext-lexical/react'
-import { Check, Clock, MapPin, X } from 'lucide-react'
+import { Check, Clock, Handshake, MapPin, X } from 'lucide-react'
 
 import { WishlistButton } from '@/components/account/WishlistButton'
 import { EnquiryForm } from '@/components/forms/EnquiryForm'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion'
 import { PhotoCredit } from '@/components/media/PhotoCredit'
+import { canPayOnline } from '@/lib/checkout'
 import { formatPrice, mediaCredit, mediaUrl } from '@/lib/payload'
 import type { Tour, Vacation } from '@/payload-types'
+
+import { PartnerTerms } from './PartnerTerms'
 
 /** Detail page body shared by Tours and Vacation packages. */
 export function PackageDetail({ item }: { item: Tour | Vacation }) {
@@ -16,17 +19,22 @@ export function PackageDetail({ item }: { item: Tour | Vacation }) {
   const price = formatPrice(item.priceFrom, item.currency)
   const destination = typeof item.destination === 'object' ? item.destination : null
 
-  const cta =
-    item.bookingMode === 'partner' && item.partnerUrl
-      ? { href: item.partnerUrl, label: 'Book with our partner', external: true }
-      : item.bookingMode === 'direct'
-        ? {
-            href: `/checkout/${'categories' in item ? 'tours' : 'vacations'}/${item.slug}`,
-            label: 'Book now',
-            external: false,
-          }
-        : { href: '#enquire', label: 'Send an enquiry', external: false }
   const isTour = 'categories' in item
+  const kind = isTour ? 'tours' : 'vacations'
+  const partner = typeof item.partner === 'object' && item.partner ? item.partner : null
+  const activePartner = partner?.status === 'active' ? partner : null
+
+  // Referral: always via VoyaAfrika's notice page, never straight to the partner (brief §11).
+  const cta =
+    item.bookingMode === 'partner' && activePartner && !item.sample
+      ? {
+          href: `/go/${kind}/${item.slug}`,
+          label: `Book with ${activePartner.name}`,
+          note: 'You’ll see who handles your booking before you leave VoyaAfrika.',
+        }
+      : canPayOnline(item)
+        ? { href: `/checkout/${kind}/${item.slug}`, label: 'Book now', note: null }
+        : { href: '#enquire', label: 'Send an enquiry', note: null }
 
   return (
     <article>
@@ -139,16 +147,7 @@ export function PackageDetail({ item }: { item: Tour | Vacation }) {
               <Clock className="size-4 text-green-600" aria-hidden />
               {item.durationDays} {item.durationDays === 1 ? 'day' : 'days'}
             </p>
-            {cta.external ? (
-              <a
-                href={cta.href}
-                target="_blank"
-                rel="noopener sponsored"
-                className="btn-primary mt-6 w-full"
-              >
-                {cta.label}
-              </a>
-            ) : cta.href.startsWith('#') ? (
+            {cta.href.startsWith('#') ? (
               // Plain anchor: an in-page jump must not trigger a Next.js navigation.
               <a href={cta.href} className="btn-primary mt-6 w-full">
                 {cta.label}
@@ -158,6 +157,7 @@ export function PackageDetail({ item }: { item: Tour | Vacation }) {
                 {cta.label}
               </Link>
             )}
+            {cta.note && <p className="mt-2 text-center text-xs text-charcoal-soft">{cta.note}</p>}
             <WishlistButton
               relationTo={isTour ? 'tours' : 'vacations'}
               id={item.id}
@@ -165,6 +165,17 @@ export function PackageDetail({ item }: { item: Tour | Vacation }) {
               variant="inline"
               className="mt-3 w-full justify-center"
             />
+            {activePartner && (
+              <div className="mt-6 border-t border-line pt-5">
+                <p className="flex items-center gap-2 text-sm">
+                  <Handshake className="size-4 text-green-600" aria-hidden />
+                  <span>
+                    Operated by <strong>{activePartner.name}</strong>
+                  </span>
+                </p>
+                <PartnerTerms partner={activePartner} className="mt-3 divide-y divide-line" />
+              </div>
+            )}
             <p className="mt-3 text-center text-xs text-charcoal-soft">
               Questions?{' '}
               <Link href="/support" className="text-green-600 underline">
